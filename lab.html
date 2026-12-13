@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab — Leonardo Nespolon</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐢</text></svg>" />
+  <meta name="description" content="Experiments, sketches and things that might break." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="public/style.css" />
+  <style>
+    /* ── Lab header ───────────────────────────────────────────── */
+    footer { border-top: 1px solid var(--border); }
+    .lab-header { padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+    .back-link { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); display: inline-block; margin-bottom: 32px; transition: color 0.15s; }
+    .back-link:hover { color: var(--accent); }
+    .lab-title { font-family: var(--serif); font-size: 2rem; font-weight: 600; line-height: 1.25; color: var(--text); margin-bottom: 16px; }
+    .lab-intro { font-size: 1.08rem; line-height: 1.8; color: var(--text); max-width: 520px; text-wrap: pretty; }
+
+    /* ── Experiment list (same as the homepage post list) ─────── */
+    .section { padding: 48px 0; }
+    .section-label { font-family: var(--sans); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 32px; }
+    .section-empty { font-family: var(--sans); font-size: 0.72rem; color: var(--faint); }
+    .post-list { display: flex; flex-direction: column; gap: 20px; }
+    .post-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .post-title-wrap { flex: 1; min-width: 0; }
+    .post-link { font-family: var(--serif); font-size: 1rem; color: var(--text); border-bottom: 1px solid transparent; padding-bottom: 1px; transition: color 0.15s, border-color 0.15s; display: inline; text-wrap: pretty; }
+    .post-link:hover { color: var(--accent); border-color: var(--accent); }
+    .post-tag { display: inline-block; font-family: var(--sans); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.04em; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); padding: 1px 7px; border-radius: 100px; margin-left: 6px; vertical-align: middle; position: relative; top: -1px; white-space: nowrap; }
+    .post-date { font-family: var(--sans); font-size: 0.72rem; color: var(--faint); white-space: nowrap; flex-shrink: 0; }
+    @media (max-width: 480px) { .post-row { flex-direction: column; gap: 2px; } }
+  </style>
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wjfnxoyvmc");
+  </script>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="site-name">Leonardo Nespolon</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="index.html#writing">Writing</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#stuff">Stuff</a></li>
+        </ul>
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle colour scheme">Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lab-header">
+    <a href="index.html" class="back-link">← Back</a>
+    <h1 class="lab-title">Lab</h1>
+    <p class="lab-intro">Experiments, sketches and things that might break. The rest of the site stays quiet; this is where I try things out.</p>
+  </header>
+
+  <section class="section">
+    <p class="section-label">Experiments</p>
+    <p class="section-empty">Nothing here yet.</p>
+
+    <!--
+      Each experiment is its own page in lab/, e.g. lab/handwriting.html.
+      When the first one exists, delete the "Nothing here yet." line above and list it here:
+
+    <ul class="post-list">
+      <li class="post-row">
+        <div class="post-title-wrap"><a href="lab/handwriting.html" class="post-link">My handwriting as a font <span class="post-tag">Typography</span></a></div>
+        <span class="post-date">Dec 2026</span>
+      </li>
+    </ul>
+    -->
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 Leonardo Nespolon</p>
+      <div class="footer-links">
+        <a href="https://github.com/leonardonespolon" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://de.linkedin.com/in/leonardonespolon" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/itsnespo" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+// Theme toggle: light ↔ dark
+const btn = document.getElementById('theme-btn');
+let dark = false;
+
+try {
+  const s = localStorage.getItem('theme');
+  dark = s === 'dark' || (s === null && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  btn.textContent = dark ? 'Light' : 'Dark';
+} catch(e) {}
+
+btn.addEventListener('click', () => {
+  dark = !dark;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  btn.textContent = dark ? 'Light' : 'Dark';
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch(e) {}
+});
+</script>
+
+</body>
+</html>
