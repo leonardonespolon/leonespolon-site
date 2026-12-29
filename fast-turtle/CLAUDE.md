@@ -18,7 +18,8 @@ Already in the preview: the full reading list, working links, page description, 
 
 Still to do on integration into the root homepage (original reviewed at ec2c2f2):
 - Verify the copy with Leonardo.
-- Change ../lab.html to lab.html and add the Clarity snippet (left out of the preview so it does not count test visits).
+- Add the Clarity snippet (left out of the preview so it does not count test visits).
 - Keep the custom domain (CNAME), and point build.py's output at the root page.
 - Update DESIGN.md and decide how lab.html and the article templates should look.
+- Leonardo removed the Lab link until there is a first experiment to show. lab.html itself stays; restyle it before linking it again.
 - Decide on the dark theme and Konami retro mode, which the preview does not have. The empty Writing section is also left out.
