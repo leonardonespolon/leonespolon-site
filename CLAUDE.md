@@ -1,3 +1,7 @@
+## Fast Turtle preview branch
+
+Start with [fast-turtle/CLAUDE.md](fast-turtle/CLAUDE.md). Open fast-turtle/index.html to preview the redesign. The root homepage is the original site for comparison.
+
 # leonespolon-site
 
 Personal website for Leonardo Nespolon.
