@@ -3,128 +3,95 @@
 Always follow this document before making any visual or UI decisions.
 Do not deviate without explicit user approval.
 
+This describes the Fast Turtle homepage. The Lab page and the article templates still use the earlier serif design; see "Older pages" at the end.
+
 ---
 
 ## Aesthetic
 
-Minimal, editorial, warm. Inspired by literary personal sites — not a portfolio, not a blog platform. Feels hand-crafted. Serif-first.
-
----
-
-## Fonts
-
-| Role | Font | Fallback |
-|------|------|----------|
-| Body / headings | Source Serif 4 | Georgia, serif |
-| UI / labels / nav | Instrument Sans | system-ui, sans-serif |
-| Code / monospace | JetBrains Mono | monospace |
-
-Loaded via Google Fonts. Base font size: `18px` (desktop), `16px` (mobile ≤600px). Line height: `1.75`.
+A loud, printed poster. Three flat ink colours, heavy condensed lettering and one character: a turtle in sunglasses, a judo belt and running shoes. It should feel like a screen print, not a portfolio or a blog platform. The poster is the main thing on the page, so nothing else competes with it.
 
 ---
 
 ## Colors
 
-### Light mode (default)
 | Token | Value | Usage |
 |-------|-------|-------|
-| `--bg` | `#F7F4EE` | Page background |
-| `--surface` | `#F0EDE5` | Cards, elevated surfaces |
-| `--text` | `#1C1917` | Primary text |
-| `--muted` | `#78716C` | Secondary text |
-| `--faint` | `#A8A29E` | Dates, labels, metadata |
-| `--accent` | `#3B7DD8` | Links, interactive elements |
-| `--accent-h` | `#2E63B0` | Accent hover state |
-| `--border` | `#E2DDD5` | Dividers, card borders |
+| `--hot` | `#ff4321` | Poster background, accents, link hover |
+| `--cream` | `#fff0cc` | Page background, turtle, text on ink |
+| `--ink` | `#13120f` | Lettering, text, lines, bars, area around the page |
 
-### Dark mode (auto via `prefers-color-scheme` or `[data-theme="dark"]`)
-| Token | Value |
-|-------|-------|
-| `--bg` | `#1C1917` |
-| `--surface` | `#28231F` |
-| `--text` | `#F5F0E8` |
-| `--muted` | `#A8A29E` |
-| `--faint` | `#78716C` |
-| `--accent` | `#5A9AE8` |
-| `--accent-h` | `#E08060` |
-| `--border` | `#2E2A26` |
+There are no other colours and there is no dark theme. A paper grain (black noise at 20% opacity) covers the whole page.
 
-Theme toggle is user-controlled via a pill button in the nav. Respect `[data-theme="light"]` and `[data-theme="dark"]` attributes on the root element.
+---
+
+## Fonts
+
+No web fonts are loaded.
+
+| Role | Font |
+|------|------|
+| Poster titles | Drawn SVG letters, not a font. Draw any missing letter to match |
+| Text, menu, row labels | Arial, Helvetica, sans-serif |
+| Stamp numbers | Arial, heaviest weight, italic |
+| Stamp captions | Courier New, monospace |
+| Bars and small details | monospace |
 
 ---
 
 ## Layout
 
-- Max content width: `660px` (`--col`)
-- Horizontal padding: `40px` desktop, `20px` mobile (`--pad`)
-- Centered with `margin: 0 auto`
-
----
-
-## Spacing
-
-- Nav: `40px` top, `56px` bottom
-- Bio section: `56px` bottom padding
-- Sections: `48px` top and bottom
-- Section label margin-bottom: `32px`
-- Footer: `40px` top, `56px` bottom
-
----
-
-## Typography Scale
-
-| Element | Font | Size | Weight | Notes |
-|---------|------|------|--------|-------|
-| Site name | Sans | `0.88rem` | 600 | Letter-spacing `0.02em` |
-| Nav links | Sans | `0.78rem` | 400 | Muted color |
-| Section labels | Sans | `0.68rem` | 600 | Uppercase, letter-spacing `0.1em`, faint color |
-| Body / post titles | Serif | `1rem` | 400 | Line height `1.75` |
-| Bio text | Serif | `1.08rem` | 400 | Line height `1.8`, max-width `520px` |
-| Section subtext | Serif | `0.875rem` | 400 | Italic, muted color |
-| Dates / metadata | Sans | `0.72rem` | 400 | Faint color |
-| Running km counter | Mono | `3.5rem` | 700 | Letter-spacing `-0.03em`, count-up animated |
-| Running pb values | Mono | `1.375rem` | 500 | Letter-spacing `-0.01em` |
-| Running km unit | Sans | `1.125rem` | 400 | Pairs with km counter, muted color |
-| Post tags | Sans | `0.6rem` | 500 | Accent color, pill shape |
-| Footer | Sans | `0.72rem` | 400 | Faint color |
+- The page is centred and up to `1400px` wide, narrower on short screens so that the poster and the text fit together
+- `--u` is 1% of the page width. Size things with `calc(N*var(--u))`
+- Side padding: `3%`
+- One breakpoint: `620px`
+- One section at a time, never a long scroll: Home, Running, Projects, Reads, Find me
+- Each section has its own link: `#home`, `#running`, `#projects`, `#reads`, `#find-me`
 
 ---
 
 ## Components
 
-### Buttons
-- **Primary:** Accent background, white text, `border-radius: 4px`, `padding: 9px 18px`
-- **Ghost:** Transparent, border `var(--border)`, hover turns accent
-- **Text:** Accent color, underline, no border/background
+### Header
+LN mark on the left, name in the middle (hidden on phones), menu on the right. It stays at the top. The open section is underlined.
 
-### Cards (Notes)
-- Background: `var(--surface)`
-- Border: `1px solid var(--border)`, `border-radius: 6px`
-- Padding: `16px 20px`
-- Hover: border turns accent color
+### Poster
+- Home shows the full poster with LEONARDO NESPOLON and the Sprint pose
+- The other sections show a banner with the section title on the left and a smaller turtle on the right: Running (Jog), Projects (Build), Reads (Read), Find me (Explore)
+- Clicking the turtle opens the next section
 
-### Post list
-- Flex row: title left, date right
-- Title underline appears on hover (accent color)
-- Collapses to stacked layout on mobile (≤480px)
+### Note and stamp
+A short text on the left and a tilted, outlined stamp (`-5deg`) on the right.
 
-### Notes grid
-- 2-column grid, `gap: 12px`
-- Collapses to 1 column on mobile (≤520px)
+### Rows
+Full-width lines with a label on the left and a detail on the right, separated by `1px` rules.
+
+### Pile of reads
+Links stacked like books, in ink, vermilion and cream. Podcasts are cassette tapes.
+
+### Bars
+Ink background with cream monospace text: best times on Home, copyright line in every section.
 
 ---
 
-## Interactions
+## Motion
 
-- All transitions: `0.15s` ease
-- Hover states: color shifts to `--accent`
-- Theme toggle: smooth `0.2s` background/color transition
-- Count-up animation: scroll-triggered, eased cubic, `~1400ms` (e.g. km counter)
+- Changing section: the turtle sprints between the full poster and the banner while the titles slide, `650ms`
+- Hover: the turtle and the books move slightly, only on devices with a pointer
+- No movement when the visitor has asked for reduced motion
 
 ---
 
 ## Do Not
+
 - Use frameworks (Bootstrap, Tailwind, etc.)
-- Change fonts without approval
-- Introduce new color values outside the token system
-- Add animations beyond the existing theme transitions, retro mode blink, and count-up
+- Add colours, fonts, gradients, shadows or cards
+- Redraw or simplify the turtle, the LN mark, the belt, the shoes or the `03:28:59` on the shell
+- Turn the page into one long scroll
+- Remove the transition between sections
+
+---
+
+## Older pages
+
+`lab.html`, `article-template.html` and `writing/_template.html` use `public/style.css`, which holds their colours, fonts and spacing (Source Serif 4, Instrument Sans, light and dark themes). Nothing on the homepage links to them. Restyle them to match this document before linking them again.

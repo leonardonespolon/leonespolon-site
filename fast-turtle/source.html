@@ -308,6 +308,8 @@ const poses=[
 ['Build','Fast Turtle with a laptop'],
 ['Read','Fast Turtle reading a book'],
 ['Explore','Fast Turtle following a folded map']]
+// Reads used to be #stuff; keep old links working.
+if(location.hash==='#stuff')history.replaceState(null,'','#reads')
 let active=0,details=false
 // Home shows the name. Every other section shows its own title, which slides in when you move.
 const svg=t=>document.createElementNS('http://www.w3.org/2000/svg',t),print=q('.mainprint'),name1=svg('g')
