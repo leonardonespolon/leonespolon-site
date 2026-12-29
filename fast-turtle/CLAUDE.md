@@ -6,6 +6,10 @@ Leonardo chose this exact design for his personal website. Open index.html local
 
 Edit source.html, the original self-contained HTML fragment with inline CSS, editable SVG paths and JavaScript. From fast-turtle/ run python3 build.py to regenerate index.html and artwork/*.svg. The build copies the current mileage from the root index.html, so a rebuild never restores an old number. The build needs only the Python standard library. The SVG exports omit the CSS paper grain. Keep the existing vector paths as the starting point.
 
+## Browser support
+
+The page has to work in every current browser and on every device, and degrade cleanly in older ones. Test in Chromium, Firefox and WebKit. Size things with calc(N*var(--u)), not cqw directly: --u has a fallback for browsers without container units. Keep the text variation selector (U+FE0E) after the ↗ arrows, or iPhones may show them as emoji. The paper grain is plain black noise because blend modes failed in WebKit. Put hover movement inside @media(hover:hover).
+
 ## Design decisions
 
 Keep the vermilion #ff4321, cream #fff0cc and ink #13120f print palette, custom condensed lettering, interlocking LN mark, star, racing shades, knotted judo belt, branded shoes, and 03:28:59 shell inscription. The poses are Sprint, Jog, Build, Read and Explore. Keep Serravalle and the town game out of this version. Avoid generic portfolio cards and decorative effects that compete with the poster.

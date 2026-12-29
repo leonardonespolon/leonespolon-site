@@ -9,6 +9,8 @@ if km:
     src=re.sub(r'(running-km-number" data-target=")[^"]*(">)[^<]*',lambda m:m[1]+km[1]+m[2]+f'{float(km[1]):,.0f}',src)
 (base/'index.html').write_text('''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#fff0cc">
 <title>Leonardo Nespolon — Fast Turtle</title>
 <meta name="description" content="Country Manager Italy at a German green-tech SaaS, building on the side. Writing about what I learn, running, and reads worth sharing.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐢</text></svg>">
