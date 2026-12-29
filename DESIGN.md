@@ -46,6 +46,7 @@ No web fonts are loaded.
 - `--u` is 1% of the column. Size things with `calc(N*var(--u))`
 - `--side` is the space beside the text. Use it for left and right padding
 - One breakpoint: `620px`
+- On phones and portrait tablets cream fills the screen and the ink footer follows the content at the bottom. Leave the space empty; do not add filler
 - One section at a time, never a long scroll: Home, Running, Projects, Reads, Find me
 - Each section has its own link: `#home`, `#running`, `#projects`, `#reads`, `#find-me`
 
@@ -54,15 +55,19 @@ No web fonts are loaded.
 ## Components
 
 ### Header
-LN mark on the left, name in the middle (hidden on phones), menu on the right. It stays at the top. The open section is underlined.
+LN mark on the left with a small "Behind the mark" cue that opens the close-up, name in the middle (hidden on phones), menu on the right. It stays at the top. The open section is underlined. On phones the menu has its own row, and only that row stays at the top.
 
 ### Poster
 - Home shows the full poster with LEONARDO NESPOLON and the Sprint pose
 - The other sections show a banner with the section title on the left and a smaller turtle on the right: Running (Jog), Projects (Build), Reads (Read), Find me (Explore)
-- Clicking the turtle opens the next section
+- On phones the Home poster is taller: LEONARDO above, NESPOLON below, the turtle between them, nothing stretched
+- Clicking the turtle opens the next section. The red margin names it: "Next · Running →"
 
 ### Note and stamp
-A short text on the left and a tilted, outlined stamp (`-5deg`) on the right.
+A short text on the left and a tilted, outlined stamp (`-5deg`) on the right. On the phone Home page the stamp has its own row. A stamp that does something says so in a visible cue.
+
+### Training log
+In Running: the total distance and the turtle on a printed track between two 1,000 km markers, with the same information in words.
 
 ### Rows
 Full-width lines with a label on the left and a detail on the right, separated by `1px` rules.

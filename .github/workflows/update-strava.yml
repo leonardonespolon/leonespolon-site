@@ -7,6 +7,10 @@ on:
         description: 'All-time total running distance (km)'
         required: true
         type: string
+      as_of:
+        description: 'Date of that total, YYYY-MM-DD (empty = today)'
+        required: false
+        type: string
 
 jobs:
   update-stats:
@@ -21,32 +25,9 @@ jobs:
       - name: Update running stats
         env:
           TOTAL_KM: ${{ inputs.total_km }}
-        run: |
-          python3 << 'EOF'
-          import json
-          import re
-          import os
-          from datetime import datetime, timezone, timedelta
-
-          total_km     = round(float(os.environ["TOTAL_KM"]), 1)
-          print(f"Total km: {total_km}")
-
-          # ── Patch index.html ─────────────────────────────────────────
-          with open("index.html", "r") as f:
-              html = f.read()
-
-          # Total km → data-target attribute
-          html = re.sub(
-              r'(<span class="running-km-number"[^>]*data-target=")[^"]*(")',
-              rf'\g<1>{total_km}\2',
-              html
-          )
-
-          with open("index.html", "w") as f:
-              f.write(html)
-
-          print("index.html updated.")
-          EOF
+          AS_OF: ${{ inputs.as_of }}
+        # build.py checks both values and rebuilds index.html, or stops without changing anything.
+        run: python3 fast-turtle/build.py --km="$TOTAL_KM" --date="${AS_OF:-$(date -u +%F)}"
 
       - name: Commit and push if changed
         run: |

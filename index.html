@@ -3,7 +3,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#fff0cc">
 <title>Leonardo Nespolon</title>
-<meta name="description" content="I traded my judo belt for running shoes. I lead the Italian market for a German green-tech company and build things on the side.">
+<meta name="description" content="I traded my judo belt for running shoes. I lead the Italian market for a German green-tech company. After work, I build small tools for everyday problems.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐢</text></svg>">
 <style>body{margin:0;background:#13120f}</style>
   <script type="text/javascript">
@@ -16,10 +16,10 @@
 </head><body>
 <div id="nespo-club" aria-label="Leonardo Nespolon, Fast Turtle">
 <style>
-#nespo-club{--hot:#ff4321;--ink:#13120f;--cream:#fff0cc;color:var(--ink);background:var(--cream);--u:calc(min(100vw,1400px,max(900px,125vh))/100);--side:calc(max(0px,(100vw - 100*var(--u))/2) + 3*var(--u));container-type:inline-size;position:relative;isolation:isolate;overflow:clip;font:700 13px Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#nespo-club{--hot:#ff4321;--ink:#13120f;--cream:#fff0cc;color:var(--ink);background:var(--cream);--cue:20px;--u:calc(min(100vw,1400px,max(900px,125vh - 40px))/100);--side:calc(max(0px,(100vw - 100*var(--u))/2) + 3*var(--u));container-type:inline-size;position:relative;isolation:isolate;overflow:clip;font:700 13px Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* The colours fill the whole window. The content is a centred column, narrower on short screens so the poster and text fit together.
 --u is 1% of that column, --side the space beside its text. Browsers without container units use the estimates above. */
-@supports(width:1cqw){#nespo-club{--u:calc(min(100cqw,1400px,max(900px,125vh))/100);--side:calc((100cqw - 100*var(--u))/2 + 3*var(--u))}}
+@supports(width:1cqw){#nespo-club{--u:calc(min(100cqw,1400px,max(900px,125vh - 40px))/100);--side:calc((100cqw - 100*var(--u))/2 + 3*var(--u))}}
 #nespo-club *{box-sizing:border-box}
 /* WebKit drops a click when the shape under the pointer moves between press and release, so the button takes it. */
 #nespo-club button svg{pointer-events:none}
@@ -28,17 +28,17 @@
 #nespo-club header,#nespo-club nav,#nespo-club .note,#nespo-club .strip,#nespo-club .rows a,#nespo-club .rows .row{display:flex;align-items:center;justify-content:space-between}
 #nespo-club header{padding:0 var(--side);height:max(52px,calc(6.6*var(--u)));font-size:clamp(11px,calc(1.35*var(--u)),15px);letter-spacing:-.02em;border-bottom:2px solid;position:sticky;top:0;z-index:2;background:var(--cream)}
 #nespo-club header svg{width:max(55px,calc(7.3*var(--u)));display:block}
-#nespo-club header span{margin-left:calc(4*var(--u))}
+#nespo-club .full{margin-left:calc(2*var(--u))}
 #nespo-club nav a+a{margin-left:calc(2.5*var(--u))}
 #nespo-club nav a{white-space:nowrap;display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;text-transform:uppercase}
 #nespo-club nav a[aria-current],#nespo-club nav a:hover,#nespo-club button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-#nespo-club .poster{display:block;width:100%;height:calc(calc(54.2*var(--u)) + 2px);overflow:hidden;position:relative;background:var(--hot);border-bottom:2px solid}
+#nespo-club .poster{display:block;width:100%;height:calc(54.2*var(--u) + 2px + var(--cue));overflow:hidden;position:relative;background:var(--hot);border-bottom:2px solid}
 #nespo-club .poster svg{display:block;width:calc(100*var(--u));position:absolute;top:0;left:calc(var(--side) - 3*var(--u));overflow:visible}
 /* Home shows the full poster. In the other sections (.side) it shrinks to a banner with the turtle on the right. */
 #nespo-club .art{--x:0px;--y:0px;--k:1;--r:0deg;transform-origin:0 0;transform:translate(var(--x),var(--y)) scale(var(--k)) translate(500px,293px) rotate(var(--r)) translate(-500px,-293px);transition:transform .32s cubic-bezier(.16,.76,.26,1.45)}
 @media(hover:hover){#nespo-club .poster:hover .art{--x:6px;--y:-3px;--r:-1deg}}
 #nespo-club .mainprint>ellipse{transform-origin:0 0;transform:translate(0px,0px) scale(1)}
-#nespo-club.side .poster{height:calc(calc(28.5*var(--u)) + 2px)}
+#nespo-club.side .poster{height:calc(28.5*var(--u) + 2px + var(--cue))}
 #nespo-club.side .art{--x:538px;--y:14px;--k:.52}
 @media(hover:hover){#nespo-club.side .poster:hover .art{--x:541px;--y:12px}}
 #nespo-club.side .mainprint>ellipse{transform:translate(441px,-80px) scale(.71)}
@@ -48,6 +48,36 @@
 #nespo-club.moving .art>use:first-child{opacity:1}
 #nespo-club .art>use:first-child{transition:opacity .25s}
 #nespo-club .poster:focus-visible{outline-offset:-5px}
+/* The cue sits in the red margin under the lettering: 2 units of the drawing plus --cue. */
+#nespo-club .next{position:absolute;right:var(--side);bottom:0;font:700 clamp(12px,calc(1.36*var(--u)),15px)/calc(2*var(--u) + var(--cue)) monospace}
+/* Out of the way while the lettering slides past. */
+#nespo-club.moving .next{opacity:0}
+#nespo-club.close{--cue:30px}
+#nespo-club.close .next{line-height:var(--cue)}
+#nespo-club .logo{display:flex;align-items:center;text-align:left}
+#nespo-club .mark{width:min-content;margin-left:10px;font:700 11px/1.15 monospace;letter-spacing:0}
+#nespo-club .miles{display:flex;flex-direction:column;align-items:center;gap:calc(1*var(--u));min-width:19%;flex:none;color:inherit;text-decoration:none}
+#nespo-club .miles .stamp{min-width:100%}
+#nespo-club .cue{font:700 12px/1.3 monospace;letter-spacing:0;text-transform:uppercase}
+#nespo-club .miles:hover .cue{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#nespo-club .stamp .cue{margin-top:5px;padding-top:4px;border-top:1px solid;font:700 12px/1.3 monospace;letter-spacing:0}
+/* Without JavaScript every section shows and these two do nothing. */
+#nespo-club:not(.views) .next,#nespo-club:not(.views) .facts .cue{display:none}
+/* Training log: the turtle's place between two 1,000 km markers. --p runs from 0 to 1. */
+#nespo-club .log{display:flex;align-items:center;gap:5%;padding:calc(1.6*var(--u)) var(--side);border-top:1px solid}
+#nespo-club .log p{max-width:none;font:700 12px/1.4 monospace;letter-spacing:0}
+#nespo-club .log .total b{display:block;font:italic 1000 max(46px,calc(6.6*var(--u)))/1.1 Arial,Helvetica,sans-serif;letter-spacing:-.06em}
+#nespo-club .log .total{flex:none;font-size:13px;text-transform:uppercase}
+#nespo-club .progress{flex:1;min-width:0}
+#nespo-club .track{--t:max(92px,calc(10.5*var(--u)));position:relative;padding-top:calc(var(--t)*.6);margin:0 0 6px}
+#nespo-club .track svg{position:absolute;z-index:1;width:var(--t);top:0;left:calc((100% - var(--t))*var(--p))}
+#nespo-club .lane{height:14px;border:2px solid;margin:0 calc(var(--t)/2 - 2px);background:linear-gradient(var(--hot),var(--hot)) no-repeat 0 0/calc(100%*var(--p)) 100%;position:relative}
+#nespo-club .lane i{position:absolute;top:0;bottom:0;width:1px;background:var(--ink)}
+#nespo-club .lane:before,#nespo-club .lane:after{content:"";position:absolute;top:-12px;bottom:-6px;width:4px;background:var(--ink)}
+#nespo-club .lane:before{left:-3px}
+#nespo-club .lane:after{right:-3px}
+#nespo-club .ends{display:flex;justify-content:space-between;margin-top:8px;font:700 12px/1.3 monospace}
+#nespo-club .ends span{width:var(--t);text-align:center}
 #nespo-club .note{padding:calc(2.1*var(--u)) var(--side);min-height:calc(14.8*var(--u));gap:4%}
 #nespo-club p{font:500 clamp(15px,calc(2.38*var(--u)),26px)/1.09 Arial,sans-serif;letter-spacing:-.043em;margin:0;max-width:68%}
 #nespo-club .stamp{transform:rotate(-5deg);border:2px solid;padding:calc(.85*var(--u)) calc(1.65*var(--u));min-width:19%;text-align:center;flex:none}
@@ -89,10 +119,53 @@
 #nespo-club.views section{scroll-margin-top:9999px}
 #nespo-club :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #nespo-club .rows a:focus-visible{outline-offset:-4px}
-@media(max-width:620px){#nespo-club section:not(#home) .note{padding-top:4%;padding-bottom:4%}#nespo-club header span{display:none}#nespo-club nav a+a{margin-left:calc(2*var(--u))}#nespo-club nav a{font-size:clamp(10px,calc(2.85*var(--u)),13px)}#nespo-club .note{padding:5% var(--side);gap:3%}#nespo-club p{max-width:60%;line-height:1.16}#nespo-club .stamp b{font-size:calc(7*var(--u))}#nespo-club .stamp small{letter-spacing:-.04em}#nespo-club .strip{flex-wrap:wrap;padding:10px var(--side);gap:8px}#nespo-club .strip span{width:46%}#nespo-club .strip.end span{width:auto}#nespo-club .pile li{width:calc(var(--w) + 5%);margin-left:calc(var(--x)*.3)}#nespo-club .pile a{flex-wrap:wrap;gap:3px 12px;padding:9px 28px}#nespo-club .pile .tape{padding-left:14px;padding-right:14px;flex-wrap:nowrap}#nespo-club .pile .tape svg{width:48px}#nespo-club .pile small{text-align:left;flex:0 1 auto}#nespo-club .pile .tape{display:grid;grid-template-columns:auto 1fr}#nespo-club .pile .tape svg{grid-row:span 2}}
+/* Phones and portrait tablets: cream to the bottom of the screen, with the footer after the content. */
+@media(max-width:620px),(orientation:portrait){#nespo-club{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}#nespo-club main{flex:1 0 auto;display:flex;flex-direction:column}#nespo-club #home:not([hidden]){flex:1 0 auto;display:flex;flex-direction:column}#nespo-club #home .note{flex:1 0 auto}}
+@media(max-width:620px){
+/* Two rows: the mark, then the menu. Only the menu stays when a long page scrolls. */
+#nespo-club{--side:calc(4.6*var(--u))}
+#nespo-club header{flex-wrap:wrap;height:94px;top:-48px;align-content:flex-start}
+#nespo-club .full{display:none}
+#nespo-club .logo{width:100%;height:48px;justify-content:space-between}
+#nespo-club .logo svg{width:64px}
+#nespo-club .mark{width:auto;font-size:12px}
+#nespo-club nav{width:100%}
+#nespo-club nav a+a{margin-left:0}
+#nespo-club nav a{font-size:clamp(12px,calc(3.5*var(--u)),15px)}
+/* The poster in portrait: the two lines of the name move apart and the turtle runs between them. Nothing is stretched. */
+#nespo-club .poster{height:calc(73*var(--u) + 2px + var(--cue))}
+#nespo-club .mainprint g[transform="translate(23 277) scale(1.2 2.45)"]{transform:translate(23px,465px) scale(1.2,2.45)}
+#nespo-club .art{--x:-32px;--y:72px;--k:1.06}
+#nespo-club .mainprint>ellipse{transform:translate(0px,103px) scale(1)}
+#nespo-club.close .poster{height:calc(54.2*var(--u) + 2px + var(--cue))}
+#nespo-club .note,#nespo-club section:not(#home) .note{padding:26px var(--side);gap:5%}
+#nespo-club p{max-width:62%;font-size:clamp(16px,calc(4.7*var(--u)),21px);line-height:1.2;letter-spacing:-.03em}
+#nespo-club #home .note{flex-direction:column;align-items:stretch;justify-content:space-evenly;gap:22px}
+#nespo-club #home p{max-width:none;font-size:clamp(18px,calc(5.4*var(--u)),25px)}
+#nespo-club .miles{flex-direction:row;justify-content:space-between;padding:6px 2px;gap:18px}
+#nespo-club .miles .stamp{min-width:46%;padding:8px 14px}
+#nespo-club .miles .cue{font-size:14px}
+#nespo-club .miles b{font-size:calc(10.5*var(--u))}
+#nespo-club .stamp b{font-size:calc(8*var(--u))}
+#nespo-club .stamp small{letter-spacing:-.04em}
+#nespo-club .strip{flex-wrap:wrap;padding:20px var(--side);gap:16px 0;font-size:clamp(12px,calc(3.7*var(--u)),16px)}
+#nespo-club .strip span{width:46%}
+#nespo-club .strip span:nth-child(even){width:54%}
+#nespo-club .strip.end{padding:14px var(--side);font-size:12px}
+#nespo-club .strip.end span{width:auto}
+#nespo-club #home .strip{border-bottom:1px solid rgba(255,240,204,.3)}
+#nespo-club .rows a,#nespo-club .rows .row{padding:20px var(--side);font-size:17px}
+#nespo-club .rows span{font-size:12px}
+#nespo-club .rows:last-child{border-bottom:1px solid}
+#nespo-club .books{padding-bottom:28px}
+#nespo-club .log{display:block;padding:24px var(--side)}
+#nespo-club .log .total b{font-size:calc(19*var(--u))}
+#nespo-club .track{--t:max(104px,calc(29*var(--u)));margin:18px 0 14px}
+#nespo-club .log p{font-size:13px}
+#nespo-club .pile li{width:calc(var(--w) + 5%);margin-left:calc(var(--x)*.3)}#nespo-club .pile a{flex-wrap:wrap;gap:3px 12px;padding:9px 28px}#nespo-club .pile .tape{padding-left:14px;padding-right:14px;flex-wrap:nowrap}#nespo-club .pile .tape svg{width:48px}#nespo-club .pile small{text-align:left;flex:0 1 auto}#nespo-club .pile .tape{display:grid;grid-template-columns:auto 1fr}#nespo-club .pile .tape svg{grid-row:span 2}}
 @media(prefers-reduced-motion:reduce){#nespo-club .art,#nespo-club .art>use:first-child,#nespo-club .books a{transition:none}}
 </style>
-<header><button class="logo" aria-label="Examine the LN mark and shell"><svg viewBox="0 0 124 55" aria-hidden="true"><use href="#ftMark" fill="#13120f"/><use href="#ftFlash" transform="translate(108 13) scale(.43)" fill="#ff4321"/></svg></button><span>LEONARDO NESPOLON &nbsp; / &nbsp; EST. 2026</span><nav aria-label="Sections"><a href="#home" aria-current="page">Home</a><a href="#running">Running</a><a href="#projects">Projects</a><a href="#reads">Reads</a><a href="#find-me">Find me</a></nav></header>
+<header><button class="logo"><svg viewBox="0 0 124 55" aria-hidden="true"><use href="#ftMark" fill="#13120f"/><use href="#ftFlash" transform="translate(108 13) scale(.43)" fill="#ff4321"/></svg><span class="mark">Behind the&nbsp;mark</span></button><span class="full">LEONARDO NESPOLON &nbsp; / &nbsp; EST. 2026</span><nav aria-label="Sections"><a href="#home" aria-current="page">Home</a><a href="#running">Running</a><a href="#projects">Projects</a><a href="#reads">Reads</a><a href="#find-me">Find me</a></nav></header>
 <svg class="vh" aria-hidden="true"><defs>
 <path id="ftU" d="M0 0H35V70Q35 79 47 79Q59 79 59 70V0H94V68Q94 101 47 101Q0 101 0 68Z"/>
 <path id="ftI" d="M0 0H35V100H0Z"/>
@@ -109,8 +182,8 @@
 </defs></svg>
 <main>
 <h1 class="vh">Leonardo Nespolon</h1>
-<button class="poster" aria-label="Next turtle illustration">
-<svg viewBox="0 0 1000 542" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Leonardo Nespolon. A sprinting turtle in racing shades, a knotted judo belt and running shoes.">
+<button class="poster" aria-label="Fast Turtle sprinting in racing shoes and a judo belt. Next · Running">
+<svg viewBox="0 0 1000 542" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <path id="ftMark" d="M1 51L14 3H32L23 36H44L53 3H68L80 25L86 3H103L90 51H75L63 28L57 51H40L43 40L33 51Z"/>
 <path id="ftFlash" d="M5 -29L6 -7L23 -15L12 -2L32 3L8 7L13 22L1 11L-6 32L-7 9L-25 16L-13 2L-32 -2L-9 -6L-16 -23L-2 -12Z"/>
@@ -262,33 +335,41 @@
 <use href="#ftShoe" transform="translate(621 328) rotate(-6) scale(2.15)"/>
 <g font-family="monospace" font-size="17" font-weight="bold" text-anchor="start" fill="#13120f"><text x="30" y="40">01 / MARATHON SHELL</text><text x="575" y="240">02 / LN MONOGRAM</text><text x="575" y="515">03 / RACING FLAT</text><text x="30" y="515">04 / JUDO BELT</text></g>
 </g>
-</svg></button>
-<div class="note back" hidden><p>A closer look at the turtle: my initials, my marathon time and my old judo belt.</p><button class="stamp" aria-label="Back to the turtle"><b>←</b><small>BACK TO LEO</small></button></div>
+</svg><span class="next">Next · Running →</span></button>
+<div class="note back" hidden><p>A closer look at the turtle: my initials, my marathon time and my old judo belt.</p><button class="stamp"><b aria-hidden="true">←</b><small>Back to Home</small></button></div>
 <section id="home">
-<div class="note"><p>I traded my <a href="https://de.wikipedia.org/wiki/Judo" target="_blank" rel="noopener">judo</a> belt for running shoes. I lead the Italian market for a German green-tech company and build things on the side.</p><button class="stamp km" aria-label="Show the identity details"><b><span class="running-km-number" data-target="2295.0">2,295</span></b><small>KM SINCE JAN ’25</small></button></div>
+<div class="note"><p>I traded my <a href="https://de.wikipedia.org/wiki/Judo" target="_blank" rel="noopener">judo</a> belt for running shoes. I lead the Italian market for a German green-tech company. After work, I build small tools for everyday problems.</p><a class="miles" href="#running" aria-label="2,295 km since Jan ’25. See my running"><span class="stamp km"><b><span class="running-km-number" data-target="2295.0">2,295</span></b><small>KM SINCE JAN ’25</small></span><span class="cue">See my running →</span></a></div>
 <div class="strip"><span><i>✶</i> 5K &nbsp;20:17</span><span><i>✶</i> 10K &nbsp;43:13</span><span><i>✶</i> HALF &nbsp;1:32:08</span><span><i>✶</i> MARATHON &nbsp;3:28:59</span></div>
 </section>
 <section id="running">
 <h2 class="vh">Running</h2>
-<div class="note"><p>I started running in January 2025 and haven’t stopped since. Below you can find my best times.</p><button class="stamp facts" aria-live="polite"><b>4:57</b><small>MIN PER KM</small></button></div>
+<div class="note"><p>I started running in January 2025. That tiny number on the turtle’s shell is my marathon best, 3:28:59.</p><button class="stamp facts" aria-labelledby="ftMore" aria-describedby="ftFact"><span id="ftFact"><b>4:57</b> <small>MIN PER KM</small></span><small class="cue" id="ftMore">More facts <span aria-hidden="true">↻</span></small></button></div>
+<div class="log">
+<h3 class="vh">Training log</h3>
+<p class="total"><b>2,295</b> km since January 2025</p>
+<div class="progress" style="--p:0.295">
+<div class="track" aria-hidden="true"><svg viewBox="180 72 640 416"><use href="#ftJog"/></svg><div class="lane"><i style="left:10%"></i><i style="left:20%"></i><i style="left:30%"></i><i style="left:40%"></i><i style="left:50%"></i><i style="left:60%"></i><i style="left:70%"></i><i style="left:80%"></i><i style="left:90%"></i></div><div class="ends"><span>2,000</span><span>3,000</span></div></div>
+<p>29.5% of the way from 2,000 to 3,000 km. Next milestone: 3,000&nbsp;km, 705&nbsp;km&nbsp;away.</p>
+</div>
+</div>
 <ul class="rows">
 <li class="row">Marathon<b>3:28:59</b><span>4:57 /KM</span></li>
 <li class="row">Half marathon<b>1:32:08</b><span>4:22 /KM</span></li>
 <li class="row">10 km<b>43:13</b><span>4:19 /KM</span></li>
 <li class="row">5 km<b>20:17</b><span>4:03 /KM</span></li>
-<li><a href="https://strava.app.link/5uJs32fZk2b" target="_blank" rel="noopener">Training log<span>STRAVA ↗︎</span></a></li>
+<li><a href="https://strava.app.link/5uJs32fZk2b" target="_blank" rel="noopener">Every run<span>STRAVA ↗︎</span></a></li>
 </ul>
 </section>
 <section id="projects">
 <h2 class="vh">Projects</h2>
-<div class="note"><p>After work I enjoy building stuff. Below you can find what I’ve made so far.</p><div class="stamp"><b>01</b><small>LIVE PROJECT</small></div></div>
+<div class="note"><p>After work, I enjoy building stuff. Here’s what I’ve made so far.</p><div class="stamp"><b>01</b><small>LIVE PROJECT</small></div></div>
 <ul class="rows">
 <li><a href="https://leonardonespolon.github.io/todo-app/" target="_blank" rel="noopener">To Do App<span>MAY 2026 ↗︎</span></a></li>
 </ul>
 </section>
 <section id="reads">
 <h2 class="vh">Reads</h2>
-<div class="note"><p>Things worth sharing, on finding people to work with, taking your interests seriously and building software.</p><div class="stamp"><b>09</b><small>IN THE PILE</small></div></div>
+<div class="note"><p>Essays and conversations I’ve saved, from building a sales team to figuring out who to build with.</p><div class="stamp"><b>09</b><small>IN THE PILE</small></div></div>
 <ul class="books pile">
 <li style="--w:82%;--x:9%"><a class="ink tape" href="https://open.spotify.com/episode/0bKju1SOum2F1eP03blqqY" target="_blank" rel="noopener"><svg viewBox="0 0 66 30" aria-hidden="true"><rect x="1.5" y="1.5" width="63" height="27" rx="13.5"/><circle cx="16" cy="15" r="7"/><circle cx="50" cy="15" r="7"/><path d="M16 8V22M9 15H23M50 8V22M43 15H57M27 15H39"/></svg><b>ElevenLabs: Why We Set a 20x Sales Quota</b><small>CARLES REINA<i> · PODCAST</i> · APR 2026</small></a></li>
 <li style="--w:92%;--x:3%"><a class="red" href="https://sequoiacap.com/article/services-the-new-software/" target="_blank" rel="noopener"><b>Services: The New Software</b><small>JULIEN BEK<i> · ARTICLE</i> · MAR 2026</small></a></li>
@@ -303,12 +384,12 @@
 </section>
 <section id="find-me">
 <h2 class="vh">Find me</h2>
-<div class="note"><p>My work, my runs and the things I’m reading take me in different directions. Here’s where you can follow along.</p><div class="stamp"><b>LN</b><small>ELSEWHERE</small></div></div>
+<div class="note"><p>For a run, find me on Strava. For a look at what I’m building, try GitHub. To say hello, message me on LinkedIn.</p><div class="stamp"><b>LN</b><small>ELSEWHERE</small></div></div>
 <ul class="rows">
 <li><a href="https://strava.app.link/5uJs32fZk2b" target="_blank" rel="noopener">Follow my runs<span>STRAVA ↗︎</span></a></li>
 <li><a href="https://github.com/leonardonespolon" target="_blank" rel="noopener">See what I build<span>GITHUB ↗︎</span></a></li>
-<li><a href="https://de.linkedin.com/in/leonardonespolon" target="_blank" rel="noopener">Get in touch<span>LINKEDIN ↗︎</span></a></li>
-<li><a href="https://x.com/itsnespo" target="_blank" rel="noopener">Say hello<span>X ↗︎</span></a></li>
+<li><a href="https://de.linkedin.com/in/leonardonespolon" target="_blank" rel="noopener">Say hello<span>LINKEDIN ↗︎</span></a></li>
+<li><a href="https://x.com/itsnespo" target="_blank" rel="noopener">Get in touch<span>X ↗︎</span></a></li>
 </ul>
 </section>
 </main>
@@ -356,7 +437,12 @@ q('.details').setAttribute('display',details?'inline':'none')
 q('.back').hidden=!details
 sections.forEach((s,i)=>s.hidden=details||i!==active)
 links.forEach((a,i)=>i===active&&!details?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
-q('.poster').setAttribute('aria-label',details?'Back to '+name(active):poses[active][1]+'. Go to '+name(after))
+const back='Back to '+name(active),nb=t=>t.replace(/ (?=\S+$)/,'\u00a0')
+root.classList.toggle('close',details)
+q('.poster').setAttribute('aria-label',details?back:poses[active][1]+'. Next · '+name(after))
+q('.next').textContent=details?'← '+back:'Next · '+name(after)+' →'
+q('.mark').textContent=details?'Back\u00a0to '+nb(name(active)):nb('Behind the mark')
+q('.back small').textContent=back
 }
 function go(){
 const from=details?-1:active
@@ -366,23 +452,24 @@ move(from<0||!root.classList.contains('views')?active:from,active)
 draw()
 if(root.classList.contains('moving')){q('#ftPose').setAttribute('href','#ftSprint');titles[from].setAttribute('display','inline')}
 }
-function toggle(){move(0,0);details=!details;scrollTo(0,0);draw()}
+const say=t=>q('[role=status]').textContent=t
+// Browsers drop keyboard focus when the address changes or the pressed button disappears.
+// Give it back after a key press, or to the menu link if the button is gone.
+function refocus(){if(pressed)(pressed.offsetParent?pressed:links[active]).focus({preventScroll:true});pressed=null}
+function toggle(){move(0,0);details=!details;scrollTo(0,0);draw();say(details?'Behind the mark':name(active));refocus()}
 q('.poster').onclick=()=>{if(details)toggle();else location.hash=sections[(active+1)%sections.length].id}
-q('.logo').onclick=q('.km').onclick=q('.back .stamp').onclick=toggle
+q('.logo').onclick=q('.back .stamp').onclick=toggle
 // The menu link for the open section fires no hashchange, so close the detail view here too.
 root.addEventListener('click',e=>{if(details&&e.target.closest('nav a')){details=false;draw()}})
-// Browsers drop keyboard focus when the address changes, so give it back after a key press (detail 0).
-// After a mouse click or tap, let go of it: otherwise the next key draws the focus outline around the poster.
+// A key press gives detail 0. After a mouse click or tap, let go of the button: otherwise the next key draws the focus outline around the poster.
 let pressed=null
 root.addEventListener('click',e=>{pressed=e.target.closest('a,button');if(pressed&&e.detail){pressed.blur();pressed=null}},true)
-addEventListener('hashchange',()=>{go();scrollTo(0,0);if(pressed)pressed.focus({preventScroll:true});pressed=null;q('[role=status]').textContent=name(active)})
-// The Strava workflow updates data-target, so the visible number follows it.
+addEventListener('hashchange',()=>{go();scrollTo(0,0);refocus();say(name(active))})
+// build.py writes the mileage into the page. The facts are worked out from the same number.
 const km=parseFloat(q('.running-km-number').dataset.target),fmt=(n,d=0)=>n.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d})
-q('.running-km-number').textContent=fmt(km)
-q('.km').setAttribute('aria-label',fmt(km)+' km since January 2025. Show the identity details')
 const facts=[['4:57','MIN PER KM'],[fmt(km/42.195,1),'MARATHONS RUN'],[fmt(km/1300,2)+'×','LENGTH OF ITALY'],[fmt(Math.floor(km/.324)),'EIFFEL CLIMBS'],[fmt(Math.floor(km*70/150)),'HOT DOGS BURNED']]
 let fact=0
-q('.facts').onclick=()=>{fact=(fact+1)%facts.length;q('.facts b').textContent=facts[fact][0];q('.facts small').textContent=facts[fact][1]}
+q('.facts').onclick=()=>{fact=(fact+1)%facts.length;q('#ftFact b').textContent=facts[fact][0];q('#ftFact small').textContent=facts[fact][1];say(facts[fact].join(' '));pressed=null}
 go()
 root.classList.add('views')
 })()
