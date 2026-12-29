@@ -3,10 +3,16 @@ import re
 import xml.etree.ElementTree as ET
 base=Path(__file__).resolve().parent
 src=(base/'source.html').read_text()
+# Take the current mileage from the live homepage so a rebuild never restores an old number.
+km=re.search(r'running-km-number"[^>]*data-target="([^"]*)"',(base.parent/'index.html').read_text())
+if km:
+    src=re.sub(r'(running-km-number" data-target=")[^"]*(">)[^<]*',lambda m:m[1]+km[1]+m[2]+f'{float(km[1]):,.0f}',src)
 (base/'index.html').write_text('''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leonardo Nespolon — Fast Turtle</title>
-<style>body{margin:0;background:#13120f}#nespo-club{max-width:1400px;margin:auto}</style></head><body>
+<meta name="description" content="Country Manager Italy at a German green-tech SaaS, building on the side. Writing about what I learn, running, and reads worth sharing.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐢</text></svg>">
+<style>body{margin:0;background:#13120f}#nespo-club{max-width:min(1400px,max(900px,125vh));margin:auto}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}</style></head><body>
 '''+src+'</body></html>')
 art=base/'artwork'
 art.mkdir(exist_ok=True)
