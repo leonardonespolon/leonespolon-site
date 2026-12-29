@@ -19,7 +19,7 @@ A loud, printed poster. Three flat ink colours, heavy condensed lettering and on
 |-------|-------|-------|
 | `--hot` | `#ff4321` | Poster background, accents, link hover |
 | `--cream` | `#fff0cc` | Page background, turtle, text on ink |
-| `--ink` | `#13120f` | Lettering, text, lines, bars, area around the page |
+| `--ink` | `#13120f` | Lettering, text, lines, bars, area below the page |
 
 There are no other colours and there is no dark theme. A paper grain (black noise at 20% opacity) covers the whole page.
 
@@ -41,9 +41,10 @@ No web fonts are loaded.
 
 ## Layout
 
-- The page is centred and up to `1400px` wide, narrower on short screens so that the poster and the text fit together
-- `--u` is 1% of the page width. Size things with `calc(N*var(--u))`
-- Side padding: `3%`
+- Colours and lines always run the full width of the window, never with stripes beside the page
+- The content is a centred column up to `1400px` wide, narrower on short screens so that the poster and the text fit together
+- `--u` is 1% of the column. Size things with `calc(N*var(--u))`
+- `--side` is the space beside the text. Use it for left and right padding
 - One breakpoint: `620px`
 - One section at a time, never a long scroll: Home, Running, Projects, Reads, Find me
 - Each section has its own link: `#home`, `#running`, `#projects`, `#reads`, `#find-me`

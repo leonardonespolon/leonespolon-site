@@ -26,7 +26,7 @@ root.write_text('''<!doctype html>
 <title>Leonardo Nespolon</title>
 <meta name="description" content="I traded my judo belt for running shoes. I lead the Italian market for a German green-tech company and build things on the side.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐢</text></svg>">
-<style>body{margin:0;background:#13120f}#nespo-club{max-width:min(1400px,max(900px,125vh));margin:auto}</style>
+<style>body{margin:0;background:#13120f}</style>
 '''+clarity+'''</head><body>
 '''+src+'</body></html>\n')
 art=base/'artwork'
