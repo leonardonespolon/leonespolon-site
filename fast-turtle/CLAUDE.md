@@ -1,6 +1,6 @@
 # Fast Turtle — Leonardo Nespolon
 
-Leonardo chose this exact design for his personal website. Open index.html locally to see it. Click the poster (the turtle) to move to the next section: Home, Running, Projects, Reads, Explore. Each section has its own pose. Leonardo wants the full-size poster in every section and one section at a time: no smaller section banners and no long scroll. The menu goes straight to a section. Each section has its own link (#running and so on). Click the pace stamp in Running to cycle through the mileage facts. Click the LN logo or the mileage stamp for the detail view.
+Leonardo chose this exact design for his personal website. Open index.html locally to see it. Click the poster (the turtle) to move to the next section: Home, Running, Projects, Reads, Find me. Each section has its own pose (Find me uses the Explore pose). Leonardo wants the full-size poster in every section and one section at a time: no smaller section banners and no long scroll. The menu goes straight to a section. Each section has its own link (#running and so on). Click the pace stamp in Running to cycle through the mileage facts. Click the LN logo or the mileage stamp for the detail view.
 
 ## Editing
 
