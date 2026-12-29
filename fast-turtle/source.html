@@ -43,6 +43,20 @@
 @media(prefers-reduced-motion:reduce){#nespo-club .art{transition:none}}
 </style>
 <header><button class="logo" aria-label="Examine the LN mark and shell"><svg viewBox="0 0 124 55" aria-hidden="true"><use href="#ftMark" fill="#13120f"/><use href="#ftFlash" transform="translate(108 13) scale(.43)" fill="#ff4321"/></svg></button><span>LEONARDO NESPOLON &nbsp; / &nbsp; EST. 2026</span><nav aria-label="Sections"><a href="#home" aria-current="page">Home</a><a href="#running">Running</a><a href="#projects">Projects</a><a href="#reads">Reads</a><a href="#find-me">Find me</a></nav></header>
+<svg class="vh" aria-hidden="true"><defs>
+<path id="ftU" d="M0 0H35V70Q35 79 47 79Q59 79 59 70V0H94V68Q94 101 47 101Q0 101 0 68Z"/>
+<path id="ftI" d="M0 0H35V100H0Z"/>
+<path id="ftG" d="M93 35H59Q59 21 47 21Q35 21 35 50Q35 79 48 79Q59 79 59 67H47V47H94V100H72L68 90Q60 101 43 101Q0 101 0 50Q0 -1 47 -1Q93 -1 93 35Z"/>
+<path id="ftJ" d="M37 0H72V68Q72 101 36 101Q0 101 0 71V62H32V71Q32 79 35 79Q37 79 37 71Z"/>
+<path id="ftC" d="M93 36H59Q59 21 47 21Q35 21 35 50Q35 79 47 79Q59 79 59 63H94Q93 101 47 101Q0 101 0 50Q0 -1 47 -1Q93 -1 93 36Z"/>
+<path id="ftT" d="M0 0H90V23H62V100H27V23H0Z"/>
+<path id="ftF" d="M0 0H94L84 23H35V41H86L77 63H35V100H0Z"/>
+<path id="ftM" d="M0 100V0H34L59 47L84 0H118V100H84V54L67 88H51L34 54V100Z"/>
+<g id="ftWordJog" fill="#13120f" fill-rule="evenodd"><g transform="translate(23 19) scale(1.500 2.45)"><use href="#ftR"/><use href="#ftU" x="100"/><use href="#ftN" x="200"/><use href="#ftN" x="300"/><use href="#ftI" x="400"/><use href="#ftN" x="441"/><use href="#ftG" x="541"/></g><g transform="translate(23 277) scale(1.500 2.45)"><use href="#ftR"/><use href="#ftU" x="100"/><use href="#ftN" x="200"/><use href="#ftN" x="300"/><use href="#ftI" x="400"/><use href="#ftN" x="441"/><use href="#ftG" x="541"/></g></g>
+<g id="ftWordBuild" fill="#13120f" fill-rule="evenodd"><g transform="translate(23 19) scale(1.242 2.45)"><use href="#ftP"/><use href="#ftR" x="100"/><use href="#ftO" x="200"/><use href="#ftJ" x="300"/><use href="#ftE" x="378"/><use href="#ftC" x="478"/><use href="#ftT" x="578"/><use href="#ftS" x="673"/></g><g transform="translate(23 277) scale(1.242 2.45)"><use href="#ftP"/><use href="#ftR" x="100"/><use href="#ftO" x="200"/><use href="#ftJ" x="300"/><use href="#ftE" x="378"/><use href="#ftC" x="478"/><use href="#ftT" x="578"/><use href="#ftS" x="673"/></g></g>
+<g id="ftWordRead" fill="#13120f" fill-rule="evenodd"><g transform="translate(23 19) scale(1.927 2.45)"><use href="#ftR"/><use href="#ftE" x="100"/><use href="#ftA" x="200"/><use href="#ftD" x="300"/><use href="#ftS" x="400"/></g><g transform="translate(23 277) scale(1.927 2.45)"><use href="#ftR"/><use href="#ftE" x="100"/><use href="#ftA" x="200"/><use href="#ftD" x="300"/><use href="#ftS" x="400"/></g></g>
+<g id="ftWordExplore" fill="#13120f" fill-rule="evenodd"><g transform="translate(23 19) scale(1.585 2.45)"><use href="#ftF"/><use href="#ftI" x="100"/><use href="#ftN" x="141"/><use href="#ftD" x="241"/><use href="#ftM" x="383"/><use href="#ftE" x="507"/></g><g transform="translate(23 277) scale(1.585 2.45)"><use href="#ftF"/><use href="#ftI" x="100"/><use href="#ftN" x="141"/><use href="#ftD" x="241"/><use href="#ftM" x="383"/><use href="#ftE" x="507"/></g></g>
+</defs></svg>
 <main>
 <h1 class="vh">Leonardo Nespolon</h1>
 <button class="poster" aria-label="Next turtle illustration">
@@ -263,10 +277,15 @@ const poses=[
 ['Read','Fast Turtle reading a book'],
 ['Explore','Fast Turtle following a folded map']]
 let active=0,details=false
+// Home shows the name behind the turtle; every other section shows its own word instead.
+const lettering=all('.mainprint>g:not(.art)'),word=document.createElementNS('http://www.w3.org/2000/svg','use')
+q('.mainprint').prepend(word)
 // One section at a time, chosen by the address (#running and so on). Without JavaScript they all show.
 function draw(){
 const after=(active+1)%sections.length
 q('#ftPose').setAttribute('href','#ft'+poses[active][0])
+lettering.forEach(g=>g.setAttribute('display',active?'none':'inline'))
+if(active)word.setAttribute('href','#ftWord'+poses[active][0]);else word.removeAttribute('href')
 q('.mainprint').setAttribute('display',details?'none':'inline')
 q('.details').setAttribute('display',details?'inline':'none')
 q('.back').hidden=!details
