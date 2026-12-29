@@ -12,6 +12,8 @@ Keep the vermilion #ff4321, cream #fff0cc and ink #13120f print palette, custom 
 
 ## Production work still open
 
+Reads currently has a temporary Pile / Shelf switch (.pick) so Leonardo can compare two versions of the reading list. Once he chooses, remove the switch and the CSS of the other version.
+
 Leonardo asked to preserve the approved visual identity and to work only on the fast-turtle branch until he approves deployment. GitHub Pages deploys from main.
 
 Already in the preview: the full reading list, working links, page description, favicon and the running-km-number markup that the Strava workflow patches.

@@ -37,6 +37,39 @@
 #nespo-club .rows span{font:700 11px monospace;text-align:right}
 #nespo-club .rows b{font-size:1.12em;font-style:italic;letter-spacing:-.03em;margin-left:auto}
 #nespo-club .rows b+span{min-width:7em}
+#nespo-club .pick{display:flex;align-items:center;gap:18px;padding:0 3%;border-top:1px solid;font:700 11px monospace}
+#nespo-club .pick button{font:700 13px Arial,sans-serif}
+#nespo-club .pick button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+#nespo-club .books{list-style:none;margin:0;padding:14px 3% 0}
+#nespo-club .books a{display:flex;align-items:center;gap:6px 18px;position:relative;border:3px solid var(--ink);color:var(--ink);background:var(--cream);text-decoration:none;transition:transform .18s cubic-bezier(.16,.76,.26,1.45)}
+#nespo-club .books .red{background:var(--hot)}
+#nespo-club .books .ink{background:var(--ink);color:var(--cream)}
+#nespo-club .books b{font-size:clamp(14px,1.75cqw,20px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+#nespo-club .books small{font:700 11px/1.3 monospace}
+#nespo-club .books i{font-style:normal}
+#nespo-club .books a:focus-visible{z-index:1}
+#nespo-club .books svg{flex:none;width:62px;fill:var(--cream);stroke:var(--ink);stroke-width:3}
+#nespo-club .books svg circle{fill:var(--hot)}
+#nespo-club .books .ink svg{stroke:var(--ink)}
+#nespo-club .pile li{width:var(--w);margin:-3px 0 0 var(--x)}
+#nespo-club .pile a{min-height:52px;padding:8px 34px;border-radius:5px;justify-content:space-between}
+#nespo-club .pile a:not(.tape):before,#nespo-club .pile a:not(.tape):after{content:"";position:absolute;top:0;bottom:0;width:7px;border:solid;border-width:0 2.5px}
+#nespo-club .pile a:before{left:12px}
+#nespo-club .pile a:after{right:12px}
+#nespo-club .pile .tape{border-radius:12px;padding-inline:18px}
+#nespo-club .pile .tape b{margin-right:auto}
+#nespo-club .pile small{text-align:right;flex:none}
+#nespo-club .pile a:hover{transform:translateX(16px)}
+#nespo-club .shelf{display:flex;align-items:flex-end}
+#nespo-club .shelf li{flex:1 1 0;height:clamp(300px,31cqw,380px);display:flex;align-items:flex-end;margin-left:-3px}
+#nespo-club .shelf a{writing-mode:vertical-rl;width:100%;height:var(--h);padding:30px 6px;flex-direction:column;justify-content:center;align-items:flex-start;border-radius:5px 5px 0 0}
+#nespo-club .shelf a:not(.tape):before,#nespo-club .shelf a:not(.tape):after{content:"";position:absolute;left:0;right:0;height:7px;border:solid;border-width:2.5px 0}
+#nespo-club .shelf a:before{top:11px}
+#nespo-club .shelf a:after{bottom:11px}
+#nespo-club .shelf .tape{border-radius:12px 12px 0 0;padding-top:58px;padding-bottom:12px}
+#nespo-club .shelf svg{position:absolute;top:12px;left:50%;transform:translateX(-50%)}
+#nespo-club .shelf small i{display:none}
+#nespo-club .shelf a:hover{transform:translateY(-10px)}
 #nespo-club .strip a{color:inherit;text-decoration:none}
 #nespo-club .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #nespo-club section:not(#home) .note{min-height:11cqw;padding-block:1.4cqw}
@@ -45,8 +78,8 @@
 #nespo-club :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #nespo-club .rows a:focus-visible{outline-offset:-4px}
 #nespo-club .strip a:focus-visible{outline-color:var(--cream)}
-@container(max-width:620px){#nespo-club section:not(#home) .note{padding-block:4%}#nespo-club header span{display:none}#nespo-club nav{gap:2cqw}#nespo-club nav a{font-size:clamp(10px,2.85cqw,13px)}#nespo-club .note{padding:5% 3%;gap:3%}#nespo-club p{max-width:60%;line-height:1.16}#nespo-club .stamp b{font-size:7cqw}#nespo-club .stamp small{letter-spacing:-.04em}#nespo-club .strip{flex-wrap:wrap;padding:10px 3%;gap:8px}#nespo-club .strip span{width:46%}#nespo-club .strip.end span{width:auto}#nespo-club .reads a{flex-direction:column;align-items:flex-start;gap:4px}#nespo-club .reads span{text-align:left}}
-@media(prefers-reduced-motion:reduce){#nespo-club .art{transition:none}}
+@container(max-width:620px){#nespo-club section:not(#home) .note{padding-block:4%}#nespo-club header span{display:none}#nespo-club nav{gap:2cqw}#nespo-club nav a{font-size:clamp(10px,2.85cqw,13px)}#nespo-club .note{padding:5% 3%;gap:3%}#nespo-club p{max-width:60%;line-height:1.16}#nespo-club .stamp b{font-size:7cqw}#nespo-club .stamp small{letter-spacing:-.04em}#nespo-club .strip{flex-wrap:wrap;padding:10px 3%;gap:8px}#nespo-club .strip span{width:46%}#nespo-club .strip.end span{width:auto}#nespo-club .pile li{width:calc(var(--w) + 5%);margin-left:calc(var(--x)*.3)}#nespo-club .pile a{flex-wrap:wrap;gap:3px 12px;padding:9px 28px}#nespo-club .pile .tape{padding-inline:14px;flex-wrap:nowrap}#nespo-club .pile .tape svg{width:48px}#nespo-club .pile small{text-align:left;flex:0 1 auto}#nespo-club .pile .tape{display:grid;grid-template-columns:auto 1fr}#nespo-club .pile .tape svg{grid-row:span 2}#nespo-club .shelf{flex-wrap:wrap;row-gap:14px}#nespo-club .shelf li{flex-basis:18%;min-width:0;height:285px;border-bottom:10px solid var(--ink);margin:0}#nespo-club .shelf li:nth-child(3){flex-basis:23%}#nespo-club .shelf a{padding-left:3px;padding-right:3px;gap:3px}#nespo-club .shelf svg{width:48px}#nespo-club .shelf .tape{padding-top:44px}}
+@media(prefers-reduced-motion:reduce){#nespo-club .art,#nespo-club .books a{transition:none}}
 </style>
 <header><button class="logo" aria-label="Examine the LN mark and shell"><svg viewBox="0 0 124 55" aria-hidden="true"><use href="#ftMark" fill="#13120f"/><use href="#ftFlash" transform="translate(108 13) scale(.43)" fill="#ff4321"/></svg></button><span>LEONARDO NESPOLON &nbsp; / &nbsp; EST. 2026</span><nav aria-label="Sections"><a href="#home" aria-current="page">Home</a><a href="#running">Running</a><a href="#projects">Projects</a><a href="#reads">Reads</a><a href="#find-me">Find me</a></nav></header>
 <svg class="vh" aria-hidden="true"><defs>
@@ -245,16 +278,17 @@
 <section id="reads">
 <h2 class="vh">Reads</h2>
 <div class="note"><p>Things worth sharing, on finding people to work with, taking your interests seriously and building software.</p><div class="stamp"><b>09</b><small>ON THE SHELF</small></div></div>
-<ul class="rows reads">
-<li><a href="https://open.spotify.com/episode/0bKju1SOum2F1eP03blqqY" target="_blank" rel="noopener">ElevenLabs: Why We Set a 20x Sales Quota<span>CARLES REINA · PODCAST · APR 2026 ↗</span></a></li>
-<li><a href="https://sequoiacap.com/article/services-the-new-software/" target="_blank" rel="noopener">Services: The New Software<span>JULIEN BEK · ARTICLE · MAR 2026 ↗</span></a></li>
-<li><a href="https://open.spotify.com/episode/10FEdMMTlwedVySXWkyECA" target="_blank" rel="noopener">Inside ElevenLabs’ $330M ARR Sales Machine<span>CARLES REINA · PODCAST · FEB 2026 ↗</span></a></li>
-<li><a href="https://foundersatwork.posthaven.com/find-your-people" target="_blank" rel="noopener">Find Your People<span>JESSICA LIVINGSTON · ARTICLE · MAY 2025 ↗</span></a></li>
-<li><a href="https://giansegato.com/essays/agency-is-eating-the-world" target="_blank" rel="noopener">Agency is Eating the World<span>GIAN SEGATO · ARTICLE · APR 2025 ↗</span></a></li>
-<li><a href="https://vinay.sh/i-am-rich-and-have-no-idea-what-to-do-with-my-life/" target="_blank" rel="noopener">I Am Rich and Have No Idea What to Do with My Life<span>VINAY HIREMATH · ARTICLE · JAN 2025 ↗</span></a></li>
-<li><a href="https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf" target="_blank" rel="noopener">Situational Awareness: The Decade Ahead<span>LEOPOLD ASCHENBRENNER · ESSAY · JUN 2024 ↗</span></a></li>
-<li><a href="https://paulgraham.com/earnest.html" target="_blank" rel="noopener">Earnestness<span>PAUL GRAHAM · ESSAY · DEC 2020 ↗</span></a></li>
-<li><a href="https://paulgraham.com/kids.html" target="_blank" rel="noopener">Having Kids<span>PAUL GRAHAM · ESSAY · SEP 2019 ↗</span></a></li>
+<div class="pick" role="group" aria-label="Compare the two versions"><span>COMPARE</span><button aria-pressed="true">Pile</button><button aria-pressed="false">Shelf</button></div>
+<ul class="books pile">
+<li style="--w:82%;--x:9%;--h:84%"><a class="ink tape" href="https://open.spotify.com/episode/0bKju1SOum2F1eP03blqqY" target="_blank" rel="noopener"><svg viewBox="0 0 66 30" aria-hidden="true"><rect x="1.5" y="1.5" width="63" height="27" rx="13.5"/><circle cx="16" cy="15" r="7"/><circle cx="50" cy="15" r="7"/><path d="M16 8V22M9 15H23M50 8V22M43 15H57M27 15H39"/></svg><b>ElevenLabs: Why We Set a 20x Sales Quota</b><small>CARLES REINA<i> · PODCAST</i> · APR 2026</small></a></li>
+<li style="--w:92%;--x:3%;--h:96%"><a class="red" href="https://sequoiacap.com/article/services-the-new-software/" target="_blank" rel="noopener"><b>Services: The New Software</b><small>JULIEN BEK<i> · ARTICLE</i> · MAR 2026</small></a></li>
+<li style="--w:80%;--x:12%;--h:80%"><a class="cream tape" href="https://open.spotify.com/episode/10FEdMMTlwedVySXWkyECA" target="_blank" rel="noopener"><svg viewBox="0 0 66 30" aria-hidden="true"><rect x="1.5" y="1.5" width="63" height="27" rx="13.5"/><circle cx="16" cy="15" r="7"/><circle cx="50" cy="15" r="7"/><path d="M16 8V22M9 15H23M50 8V22M43 15H57M27 15H39"/></svg><b>Inside ElevenLabs’ $330M ARR Sales Machine</b><small>CARLES REINA<i> · PODCAST</i> · FEB 2026</small></a></li>
+<li style="--w:70%;--x:14%;--h:90%"><a class="ink" href="https://foundersatwork.posthaven.com/find-your-people" target="_blank" rel="noopener"><b>Find Your People</b><small>JESSICA LIVINGSTON<i> · ARTICLE</i> · MAY 2025</small></a></li>
+<li style="--w:78%;--x:7%;--h:100%"><a class="red" href="https://giansegato.com/essays/agency-is-eating-the-world" target="_blank" rel="noopener"><b>Agency is Eating the World</b><small>GIAN SEGATO<i> · ARTICLE</i> · APR 2025</small></a></li>
+<li style="--w:94%;--x:4%;--h:95%"><a class="cream" href="https://vinay.sh/i-am-rich-and-have-no-idea-what-to-do-with-my-life/" target="_blank" rel="noopener"><b>I Am Rich and Have No Idea What to Do with My Life</b><small>VINAY HIREMATH<i> · ARTICLE</i> · JAN 2025</small></a></li>
+<li style="--w:88%;--x:8%;--h:100%"><a class="ink" href="https://situational-awareness.ai/wp-content/uploads/2024/06/situationalawareness.pdf" target="_blank" rel="noopener"><b>Situational Awareness: The Decade Ahead</b><small>LEOPOLD ASCHENBRENNER<i> · ESSAY</i> · JUN 2024</small></a></li>
+<li style="--w:68%;--x:17%;--h:82%"><a class="red" href="https://paulgraham.com/earnest.html" target="_blank" rel="noopener"><b>Earnestness</b><small>PAUL GRAHAM<i> · ESSAY</i> · DEC 2020</small></a></li>
+<li style="--w:76%;--x:10%;--h:88%"><a class="cream" href="https://paulgraham.com/kids.html" target="_blank" rel="noopener"><b>Having Kids</b><small>PAUL GRAHAM<i> · ESSAY</i> · SEP 2019</small></a></li>
 </ul>
 </section>
 <section id="find-me">
@@ -321,6 +355,8 @@ q('.km').setAttribute('aria-label',fmt(km)+' km since January 2025. Show the ide
 const facts=[['4:57','MIN PER KM'],[fmt(km/42.195,1),'MARATHONS RUN'],[fmt(km/1300,2)+'×','LENGTH OF ITALY'],[fmt(Math.floor(km/.324)),'EIFFEL CLIMBS'],[fmt(Math.floor(km*70/150)),'HOT DOGS BURNED']]
 let fact=0
 q('.facts').onclick=()=>{fact=(fact+1)%facts.length;q('.facts b').textContent=facts[fact][0];q('.facts small').textContent=facts[fact][1]}
+// Temporary: compare the two reading lists, then keep one.
+all('.pick button').forEach((b,i,both)=>b.onclick=()=>{both.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));q('.books').className='books '+(i?'shelf':'pile')})
 root.classList.add('views')
 go()
 })()
