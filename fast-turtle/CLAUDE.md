@@ -1,6 +1,6 @@
 # Fast Turtle — Leonardo Nespolon
 
-Leonardo chose this exact design for his personal website. Open index.html locally to see it. Click the poster to cycle through five poses. Below it, Running, Projects, Reads and Explore are scrollable sections with their own links (#running and so on). Click the pace stamp in Running to cycle through the mileage facts. Click the LN logo or the mileage stamp for the detail view.
+Leonardo chose this exact design for his personal website. Open index.html locally to see it. Click the poster to cycle through five poses. The menu shows one section at a time, as Leonardo asked; do not turn it into one long scroll. Each section has its own link (#running and so on). Click the pace stamp in Running to cycle through the mileage facts. Click the LN logo or the mileage stamp for the detail view.
 
 ## Editing
 

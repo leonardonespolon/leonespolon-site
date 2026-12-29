@@ -33,6 +33,7 @@
 #nespo-club .rows b+span{min-width:7em}
 #nespo-club section{scroll-margin-top:max(50px,6.5cqw)}
 #nespo-club section+section{border-top:2px solid}
+#nespo-club.views section{border-top:0;outline:0}
 #nespo-club h2{margin:0;background:var(--hot);border-bottom:2px solid}
 #nespo-club h2 svg{display:block;width:100%}
 #nespo-club .strip a{color:inherit;text-decoration:none}
@@ -297,19 +298,28 @@ const km=parseFloat(q('.running-km-number').dataset.target),fmt=(n,d=0)=>n.toLoc
 q('.running-km-number').textContent=fmt(km)
 q('.poster').onclick=()=>{if(details)details=false;else pose=(pose+1)%poses.length;draw()}
 q('#about .stamp').onclick=()=>{details=!details;draw()}
-q('.logo').onclick=()=>{details=scrollY>q('.poster').offsetHeight/2||!details;scrollTo({top:0});draw()}
+q('.logo').onclick=()=>{if(q('#about').hidden){details=keepDetails=true;location.hash='about'}else{details=!details;scrollTo(0,0);draw()}}
 const facts=[['4:57','MIN PER KM'],[fmt(km/42.195,1),'MARATHONS RUN'],[fmt(km/1300,2)+'×','LENGTH OF ITALY'],[fmt(Math.floor(km/.324)),'EIFFEL CLIMBS'],[fmt(Math.floor(km*70/150)),'HOT DOGS BURNED']]
 let fact=0
 q('.facts').onclick=()=>{fact=(fact+1)%facts.length;q('.facts b').textContent=facts[fact][0];q('.facts small').textContent=facts[fact][1]}
-const links=all('nav a'),sections=all('section')
-let queued=false
-function spy(){
-queued=false
-let at=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.4).length-1
-if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-2)at=sections.length-1
-links.forEach((a,i)=>i===Math.max(at,0)?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))
+// One section at a time, chosen by the address (#running and so on). Without JavaScript they all show.
+const links=all('nav a'),sections=all('section'),next=q('.end a')
+let keepDetails=false
+function view(moved){
+const i=Math.max(0,sections.findIndex(s=>'#'+s.id===location.hash)),after=(i+1)%sections.length
+if(!keepDetails)details=false
+keepDetails=false
+sections.forEach((s,j)=>s.hidden=i!==j)
+links.forEach((a,j)=>i===j?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+next.hash=sections[after].id
+next.textContent='NEXT: '+links[after].textContent.toUpperCase()+' →'
+draw()
+if(moved){sections[i].focus({preventScroll:true});scrollTo(0,0)}
 }
-addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(spy)}},{passive:true})
-draw();spy()
+root.classList.add('views')
+sections.forEach((s,i)=>{s.tabIndex=-1;s.setAttribute('aria-label',links[i].textContent)})
+links[0].onclick=()=>{details=false;draw()}
+addEventListener('hashchange',()=>view(true))
+view(false)
 })()
 </script>
