@@ -22,7 +22,7 @@
 #nespo-club header span{margin-left:calc(4*var(--u))}
 #nespo-club nav a+a{margin-left:calc(2.5*var(--u))}
 #nespo-club nav a{white-space:nowrap;display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;text-transform:uppercase}
-#nespo-club nav a[aria-current],#nespo-club nav a:hover,#nespo-club button:hover,#nespo-club .strip a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+#nespo-club nav a[aria-current],#nespo-club nav a:hover,#nespo-club button:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 #nespo-club .poster{display:block;width:100%;height:calc(calc(54.2*var(--u)) + 2px);overflow:hidden;position:relative;background:var(--hot);border-bottom:2px solid}
 #nespo-club .poster svg{display:block;width:100%;position:absolute;top:0;left:0}
 /* Home shows the full poster. In the other sections (.side) it shrinks to a banner with the turtle on the right. */
@@ -74,15 +74,13 @@
 #nespo-club .pile .tape b{margin-right:auto}
 #nespo-club .pile small{text-align:right;flex:none}
 @media(hover:hover){#nespo-club .pile a:hover{transform:translateX(16px)}}
-#nespo-club .strip a{color:inherit;text-decoration:none}
 #nespo-club .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #nespo-club section:not(#home) .note{min-height:calc(11*var(--u));padding-top:calc(1.4*var(--u));padding-bottom:calc(1.4*var(--u))}
 #nespo-club [hidden]{display:none}
 #nespo-club.views section{scroll-margin-top:9999px}
 #nespo-club :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #nespo-club .rows a:focus-visible{outline-offset:-4px}
-#nespo-club .strip a:focus-visible{outline-color:var(--cream)}
-@media(max-width:620px){#nespo-club section:not(#home) .note{padding-top:4%;padding-bottom:4%}#nespo-club header span{display:none}#nespo-club nav a+a{margin-left:calc(2*var(--u))}#nespo-club nav a{font-size:clamp(10px,calc(2.85*var(--u)),13px)}#nespo-club .note{padding:5% 3%;gap:3%}#nespo-club p{max-width:60%;line-height:1.16}#nespo-club .stamp b{font-size:calc(7*var(--u))}#nespo-club .stamp small{letter-spacing:-.04em}#nespo-club .strip{flex-wrap:wrap;padding:10px 3%;gap:8px}#nespo-club .strip span{width:46%}#nespo-club .strip.end span{width:auto}#nespo-club .pile li{width:calc(var(--w) + 5%);margin-left:calc(var(--x)*.3)}#nespo-club .pile a{flex-wrap:wrap;gap:3px 12px;padding:9px 28px}#nespo-club .pile .tape{padding-left:14px;padding-right:14px;flex-wrap:nowrap}#nespo-club .pile .tape svg{width:48px}#nespo-club .pile small{text-align:left;flex:0 1 auto}#nespo-club .pile .tape{display:grid;grid-template-columns:auto 1fr}#nespo-club .pile .tape svg{grid-row:span 2}}
+@media(max-width:620px){#nespo-club section:not(#home) .note{padding-top:4%;padding-bottom:4%}#nespo-club header span{display:none}#nespo-club nav a+a{margin-left:calc(2*var(--u))}#nespo-club nav a{font-size:clamp(10px,calc(2.85*var(--u)),13px)}#nespo-club .note{padding:5% 3%;gap:3%}#nespo-club p{max-width:60%;line-height:1.16}#nespo-club .stamp b{font-size:calc(7*var(--u))}#nespo-club .stamp small{letter-spacing:-.04em}#nespo-club .strip{flex-wrap:wrap;padding:10px 3%;gap:8px}#nespo-club .strip span{width:46%}#nespo-club .pile li{width:calc(var(--w) + 5%);margin-left:calc(var(--x)*.3)}#nespo-club .pile a{flex-wrap:wrap;gap:3px 12px;padding:9px 28px}#nespo-club .pile .tape{padding-left:14px;padding-right:14px;flex-wrap:nowrap}#nespo-club .pile .tape svg{width:48px}#nespo-club .pile small{text-align:left;flex:0 1 auto}#nespo-club .pile .tape{display:grid;grid-template-columns:auto 1fr}#nespo-club .pile .tape svg{grid-row:span 2}}
 @media(prefers-reduced-motion:reduce){#nespo-club .art,#nespo-club .art>use:first-child,#nespo-club .books a{transition:none}}
 </style>
 <header><button class="logo" aria-label="Examine the LN mark and shell"><svg viewBox="0 0 124 55" aria-hidden="true"><use href="#ftMark" fill="#13120f"/><use href="#ftFlash" transform="translate(108 13) scale(.43)" fill="#ff4321"/></svg></button><span>LEONARDO NESPOLON &nbsp; / &nbsp; EST. 2026</span><nav aria-label="Sections"><a href="#home" aria-current="page">Home</a><a href="#running">Running</a><a href="#projects">Projects</a><a href="#reads">Reads</a><a href="#find-me">Find me</a></nav></header>
@@ -305,13 +303,12 @@
 </ul>
 </section>
 </main>
-<footer class="strip end"><span>© 2026 LEONARDO NESPOLON</span><a href="#home">HOME ↑</a></footer>
 <div class="vh" role="status"></div>
 </div>
 <script>
 (()=>{
 const root=document.getElementById('nespo-club'),q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
-const links=all('nav a'),sections=all('section'),next=q('.end a'),name=i=>links[i].textContent
+const links=all('nav a'),sections=all('section'),name=i=>links[i].textContent
 const poses=[
 ['Sprint','Fast Turtle sprinting in racing shoes and a judo belt'],
 ['Jog','Fast Turtle running'],
@@ -348,8 +345,6 @@ q('.back').hidden=!details
 sections.forEach((s,i)=>s.hidden=details||i!==active)
 links.forEach((a,i)=>i===active&&!details?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
 q('.poster').setAttribute('aria-label',details?'Back to '+name(active):poses[active][1]+'. Go to '+name(after))
-next.hash=sections[after].id
-next.textContent='NEXT: '+name(after).toUpperCase()+' →'
 }
 function go(){
 const from=details?-1:active
@@ -363,7 +358,7 @@ function toggle(){move(0,0);details=!details;scrollTo(0,0);draw()}
 q('.poster').onclick=()=>{if(details)toggle();else location.hash=sections[(active+1)%sections.length].id}
 q('.logo').onclick=q('.km').onclick=q('.back .stamp').onclick=toggle
 // The menu link for the open section fires no hashchange, so close the detail view here too.
-root.addEventListener('click',e=>{if(details&&e.target.closest('nav a,.end a')){details=false;draw()}})
+root.addEventListener('click',e=>{if(details&&e.target.closest('nav a')){details=false;draw()}})
 // Browsers drop keyboard focus when the address changes, so give it back to whatever was pressed.
 let pressed=null
 root.addEventListener('click',e=>{pressed=e.target.closest('a,button')},true)
