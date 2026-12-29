@@ -12,7 +12,7 @@ Keep the vermilion #ff4321, cream #fff0cc and ink #13120f print palette, custom 
 
 ## Production work still open
 
-Reads currently has a temporary Pile / Shelf switch (.pick) so Leonardo can compare two versions of the reading list. Once he chooses, remove the switch and the CSS of the other version.
+Reads is a pile of books; podcasts are cassette tapes. Leonardo chose the pile over an upright shelf because the titles are easier to read. To add a read, put a new list item on top and update the number on the stamp.
 
 Leonardo asked to preserve the approved visual identity and to work only on the fast-turtle branch until he approves deployment. GitHub Pages deploys from main.
 
