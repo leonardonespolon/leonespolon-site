@@ -42,7 +42,7 @@ if updated:
 km=int(float(raw)+.5)
 start=km//1000*1000
 values={'raw':raw,'km':f'{km:,}','from':f'{start:,}','to':f'{start+1000:,}','left':f'{start+1000-km:,}',
-'pct':f'{(km-start)/10:.1f}'.removesuffix('.0'),'p':f'{(km-start)/1000:g}',
+'p':f'{(km-start)/1000:g}',
 'updated_attr':f' data-updated="{updated}"' if updated else '','updated':f' Total updated {shown}.' if updated else ''}
 used=set(re.findall(r'{{(\w+)}}',src))
 if used!=set(values) or src.count('{{raw}}')!=1:
