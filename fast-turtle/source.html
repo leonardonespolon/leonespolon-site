@@ -31,23 +31,19 @@
 #nespo-club .rows span{font:700 11px monospace;text-align:right}
 #nespo-club .rows b{font-size:1.12em;font-style:italic;letter-spacing:-.03em;margin-left:auto}
 #nespo-club .rows b+span{min-width:7em}
-#nespo-club section{scroll-margin-top:max(50px,6.5cqw)}
-#nespo-club section+section{border-top:2px solid}
-#nespo-club.views section{border-top:0;outline:0}
-#nespo-club h2{margin:0;background:var(--hot);border-bottom:2px solid}
-#nespo-club h2 svg{display:block;width:100%}
 #nespo-club .strip a{color:inherit;text-decoration:none}
 #nespo-club .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#nespo-club section:not(#home) .note{min-height:11cqw;padding-block:1.4cqw}
 #nespo-club [hidden]{display:none}
+#nespo-club.views section{scroll-margin-top:9999px}
 #nespo-club :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #nespo-club .rows a:focus-visible{outline-offset:-4px}
 #nespo-club .strip a:focus-visible{outline-color:var(--cream)}
-@container(max-width:620px){#nespo-club header span{display:none}#nespo-club nav{gap:2cqw}#nespo-club nav a{font-size:clamp(10px,2.85cqw,13px)}#nespo-club .note{padding:5% 3%;gap:3%}#nespo-club p{max-width:60%;line-height:1.16}#nespo-club .stamp b{font-size:7cqw}#nespo-club .stamp small{letter-spacing:-.04em}#nespo-club .strip{flex-wrap:wrap;padding:10px 3%;gap:8px}#nespo-club .strip span{width:46%}#nespo-club .strip.end span{width:auto}#nespo-club .reads a{flex-direction:column;align-items:flex-start;gap:4px}#nespo-club .reads span{text-align:left}}
+@container(max-width:620px){#nespo-club section:not(#home) .note{padding-block:4%}#nespo-club header span{display:none}#nespo-club nav{gap:2cqw}#nespo-club nav a{font-size:clamp(10px,2.85cqw,13px)}#nespo-club .note{padding:5% 3%;gap:3%}#nespo-club p{max-width:60%;line-height:1.16}#nespo-club .stamp b{font-size:7cqw}#nespo-club .stamp small{letter-spacing:-.04em}#nespo-club .strip{flex-wrap:wrap;padding:10px 3%;gap:8px}#nespo-club .strip span{width:46%}#nespo-club .strip.end span{width:auto}#nespo-club .reads a{flex-direction:column;align-items:flex-start;gap:4px}#nespo-club .reads span{text-align:left}}
 @media(prefers-reduced-motion:reduce){#nespo-club .art{transition:none}}
 </style>
-<header><button class="logo" aria-label="Examine the LN mark and shell"><svg viewBox="0 0 124 55" aria-hidden="true"><use href="#ftMark" fill="#13120f"/><use href="#ftFlash" transform="translate(108 13) scale(.43)" fill="#ff4321"/></svg></button><span>LEONARDO NESPOLON &nbsp; / &nbsp; EST. 2026</span><nav aria-label="Sections"><a href="#about" aria-current="true">About</a><a href="#running">Running</a><a href="#projects">Projects</a><a href="#reads">Reads</a><a href="#explore">Explore</a></nav></header>
+<header><button class="logo" aria-label="Examine the LN mark and shell"><svg viewBox="0 0 124 55" aria-hidden="true"><use href="#ftMark" fill="#13120f"/><use href="#ftFlash" transform="translate(108 13) scale(.43)" fill="#ff4321"/></svg></button><span>LEONARDO NESPOLON &nbsp; / &nbsp; EST. 2026</span><nav aria-label="Sections"><a href="#home" aria-current="page">Home</a><a href="#running">Running</a><a href="#projects">Projects</a><a href="#reads">Reads</a><a href="#explore">Explore</a></nav></header>
 <main>
-<section id="about">
 <h1 class="vh">Leonardo Nespolon</h1>
 <button class="poster" aria-label="Next turtle illustration">
 <svg viewBox="0 0 1000 542" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Leonardo Nespolon. A sprinting turtle in racing shades, a knotted judo belt and running shoes.">
@@ -203,23 +199,13 @@
 <g font-family="monospace" font-size="17" font-weight="bold" text-anchor="start" fill="#13120f"><text x="30" y="40">01 / MARATHON SHELL</text><text x="575" y="240">02 / LN MONOGRAM</text><text x="575" y="515">03 / RACING FLAT</text><text x="30" y="515">04 / JUDO BELT</text></g>
 </g>
 </svg></button>
-<div class="note" aria-live="polite"><p data-face="main">I traded my <a href="https://de.wikipedia.org/wiki/Judo" target="_blank" rel="noopener">judo</a> belt for running shoes. I lead the Italian market for a German green-tech company and build things on the side.</p><p data-face="details" hidden>My initials on the shoes. My marathon time on the shell. And the judo belt? I kept it.</p><button class="stamp" aria-label="Show the identity details"><span data-face="main"><b><span class="running-km-number" data-target="2295.0">2,295</span></b><small>KM SINCE JAN ’25</small></span><span data-face="details" hidden><b>←</b><small>BACK TO LEO</small></span></button></div>
+<div class="note back" hidden><p>My initials on the shoes. My marathon time on the shell. And the judo belt? I kept it.</p><button class="stamp" aria-label="Back to the turtle"><b>←</b><small>BACK TO LEO</small></button></div>
+<section id="home">
+<div class="note"><p>I traded my <a href="https://de.wikipedia.org/wiki/Judo" target="_blank" rel="noopener">judo</a> belt for running shoes. I lead the Italian market for a German green-tech company and build things on the side.</p><button class="stamp km" aria-label="Show the identity details"><b><span class="running-km-number" data-target="2295.0">2,295</span></b><small>KM SINCE JAN ’25</small></button></div>
 <div class="strip"><span><i>✶</i> 5K &nbsp;20:17</span><span><i>✶</i> 10K &nbsp;43:13</span><span><i>✶</i> HALF &nbsp;1:32:08</span><span><i>✶</i> MARATHON &nbsp;3:28:59</span></div>
 </section>
 <section id="running">
-<h2><span class="vh">Running</span><svg viewBox="0 0 1000 285" aria-hidden="true">
-<defs>
-<path id="ftU" d="M0 0H35V70Q35 79 47 79Q59 79 59 70V0H94V68Q94 101 47 101Q0 101 0 68Z"/>
-<path id="ftI" d="M0 0H35V100H0Z"/>
-<path id="ftG" d="M93 35H59Q59 21 47 21Q35 21 35 50Q35 79 48 79Q59 79 59 67H47V47H94V100H72L68 90Q60 101 43 101Q0 101 0 50Q0 -1 47 -1Q93 -1 93 35Z"/>
-<path id="ftJ" d="M37 0H72V68Q72 101 36 101Q0 101 0 71V62H32V71Q32 79 35 79Q37 79 37 71Z"/>
-<path id="ftC" d="M93 36H59Q59 21 47 21Q35 21 35 50Q35 79 47 79Q59 79 59 63H94Q93 101 47 101Q0 101 0 50Q0 -1 47 -1Q93 -1 93 36Z"/>
-<path id="ftT" d="M0 0H90V23H62V100H27V23H0Z"/>
-<path id="ftX" d="M0 0H37L48 27L59 0H95L67 49L96 100H59L47 72L35 100H-1L28 49Z"/>
-</defs>
-<g fill="#13120f" fill-rule="evenodd" transform="translate(23 20) scale(1.014 2.45)"><use href="#ftR" x="0"/><use href="#ftU" x="100"/><use href="#ftN" x="200"/><use href="#ftN" x="300"/><use href="#ftI" x="400"/><use href="#ftN" x="441"/><use href="#ftG" x="541"/></g>
-<ellipse cx="808" cy="264" rx="150" ry="5" fill="#13120f" stroke="#fff0cc" stroke-width="2"/>
-<use href="#ftJog" transform="translate(545 14) scale(0.52)"/></svg></h2>
+<h2 class="vh">Running</h2>
 <div class="note"><p>I started running in January 2025. My fastest marathon took 3 hours, 28 minutes and 59 seconds. Look closely at the shell.</p><button class="stamp facts" aria-live="polite"><b>4:57</b><small>MIN PER KM</small></button></div>
 <ul class="rows">
 <li class="row">Marathon<b>3:28:59</b><span>4:57 /KM</span></li>
@@ -230,10 +216,7 @@
 </ul>
 </section>
 <section id="projects">
-<h2><span class="vh">Projects</span><svg viewBox="0 0 1000 285" aria-hidden="true">
-<g fill="#13120f" fill-rule="evenodd" transform="translate(23 20) scale(0.841 2.45)"><use href="#ftP" x="0"/><use href="#ftR" x="100"/><use href="#ftO" x="200"/><use href="#ftJ" x="300"/><use href="#ftE" x="378"/><use href="#ftC" x="478"/><use href="#ftT" x="578"/><use href="#ftS" x="673"/></g>
-<ellipse cx="808" cy="264" rx="150" ry="5" fill="#13120f" stroke="#fff0cc" stroke-width="2"/>
-<use href="#ftBuild" transform="translate(535 14) scale(0.52)"/></svg></h2>
+<h2 class="vh">Projects</h2>
 <div class="note"><p>After work I write software. The first project on my public shelf is a small app for keeping track of what needs doing.</p><div class="stamp"><b>01</b><small>LIVE PROJECT</small></div></div>
 <ul class="rows">
 <li><a href="https://leonardonespolon.github.io/todo-app/" target="_blank" rel="noopener">To Do App<span>MAY 2026 ↗</span></a></li>
@@ -242,10 +225,7 @@
 </ul>
 </section>
 <section id="reads">
-<h2><span class="vh">Reads</span><svg viewBox="0 0 1000 285" aria-hidden="true">
-<g fill="#13120f" fill-rule="evenodd" transform="translate(23 20) scale(1.300 2.45)"><use href="#ftR" x="0"/><use href="#ftE" x="100"/><use href="#ftA" x="200"/><use href="#ftD" x="300"/><use href="#ftS" x="400"/></g>
-<ellipse cx="808" cy="264" rx="150" ry="5" fill="#13120f" stroke="#fff0cc" stroke-width="2"/>
-<use href="#ftRead" transform="translate(535 14) scale(0.52)"/></svg></h2>
+<h2 class="vh">Reads</h2>
 <div class="note"><p>Things worth sharing, on finding people to work with, taking your interests seriously and building software.</p><div class="stamp"><b>09</b><small>ON THE SHELF</small></div></div>
 <ul class="rows reads">
 <li><a href="https://open.spotify.com/episode/0bKju1SOum2F1eP03blqqY" target="_blank" rel="noopener">ElevenLabs: Why We Set a 20x Sales Quota<span>CARLES REINA · PODCAST · APR 2026 ↗</span></a></li>
@@ -260,10 +240,7 @@
 </ul>
 </section>
 <section id="explore">
-<h2><span class="vh">Explore</span><svg viewBox="0 0 1000 285" aria-hidden="true">
-<g fill="#13120f" fill-rule="evenodd" transform="translate(23 20) scale(0.929 2.45)"><use href="#ftE" x="0"/><use href="#ftX" x="100"/><use href="#ftP" x="200"/><use href="#ftL" x="300"/><use href="#ftO" x="400"/><use href="#ftR" x="500"/><use href="#ftE" x="600"/></g>
-<ellipse cx="808" cy="264" rx="150" ry="5" fill="#13120f" stroke="#fff0cc" stroke-width="2"/>
-<use href="#ftExplore" transform="translate(545 14) scale(0.52)"/></svg></h2>
+<h2 class="vh">Explore</h2>
 <div class="note"><p>My work, my runs and the things I’m reading take me in different directions. Here’s where you can follow along.</p><div class="stamp"><b>LN</b><small>ELSEWHERE</small></div></div>
 <ul class="rows">
 <li><a href="https://strava.app.link/5uJs32fZk2b" target="_blank" rel="noopener">Follow my runs<span>STRAVA ↗</span></a></li>
@@ -273,53 +250,55 @@
 </ul>
 </section>
 </main>
-<footer class="strip end"><span>© 2026 LEONARDO NESPOLON</span><a href="#about">BACK TO TOP ↑</a></footer>
+<footer class="strip end"><span>© 2026 LEONARDO NESPOLON</span><a href="#home">HOME ↑</a></footer>
+<div class="vh" role="status"></div>
 </div>
 <script>
 (()=>{
 const root=document.getElementById('nespo-club'),q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
+const links=all('nav a'),sections=all('section'),next=q('.end a'),name=i=>links[i].textContent
 const poses=[
 ['Sprint','Fast Turtle sprinting in racing shoes and a judo belt'],
 ['Jog','Fast Turtle running'],
 ['Build','Fast Turtle with a laptop'],
 ['Read','Fast Turtle reading a book'],
 ['Explore','Fast Turtle following a folded map']]
-let pose=0,details=false
+let active=0,details=false
+// One section at a time, chosen by the address (#running and so on). Without JavaScript they all show.
 function draw(){
-q('#ftPose').setAttribute('href','#ft'+poses[pose][0])
+const after=(active+1)%sections.length
+q('#ftPose').setAttribute('href','#ft'+poses[active][0])
 q('.mainprint').setAttribute('display',details?'none':'inline')
 q('.details').setAttribute('display',details?'inline':'none')
-all('[data-face]').forEach(e=>e.hidden=(e.dataset.face==='details')!==details)
-q('.poster').setAttribute('aria-label',details?'Return to the turtle':'Next illustration. Now showing: '+poses[pose][1])
-q('#about .stamp').setAttribute('aria-label',details?'Back to the turtle':q('.running-km-number').textContent+' km since January 2025. Show the identity details')
+q('.back').hidden=!details
+sections.forEach((s,i)=>s.hidden=details||i!==active)
+links.forEach((a,i)=>i===active&&!details?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+q('.poster').setAttribute('aria-label',details?'Back to '+name(active):poses[active][1]+'. Go to '+name(after))
+next.hash=sections[after].id
+next.textContent='NEXT: '+name(after).toUpperCase()+' →'
 }
+function go(){
+active=Math.max(0,sections.findIndex(s=>'#'+s.id===location.hash))
+details=false
+draw()
+}
+function toggle(){details=!details;scrollTo(0,0);draw()}
+q('.poster').onclick=()=>{if(details)toggle();else location.hash=sections[(active+1)%sections.length].id}
+q('.logo').onclick=q('.km').onclick=q('.back .stamp').onclick=toggle
+// The menu link for the open section fires no hashchange, so close the detail view here too.
+root.addEventListener('click',e=>{if(details&&e.target.closest('nav a,.end a')){details=false;draw()}})
+// Browsers drop keyboard focus when the address changes, so give it back to whatever was pressed.
+let pressed=null
+root.addEventListener('click',e=>{pressed=e.target.closest('a,button')},true)
+addEventListener('hashchange',()=>{go();scrollTo(0,0);if(pressed)pressed.focus({preventScroll:true});pressed=null;q('[role=status]').textContent=name(active)})
 // The Strava workflow updates data-target, so the visible number follows it.
 const km=parseFloat(q('.running-km-number').dataset.target),fmt=(n,d=0)=>n.toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d})
 q('.running-km-number').textContent=fmt(km)
-q('.poster').onclick=()=>{if(details)details=false;else pose=(pose+1)%poses.length;draw()}
-q('#about .stamp').onclick=()=>{details=!details;draw()}
-q('.logo').onclick=()=>{if(q('#about').hidden){details=keepDetails=true;location.hash='about'}else{details=!details;scrollTo(0,0);draw()}}
+q('.km').setAttribute('aria-label',fmt(km)+' km since January 2025. Show the identity details')
 const facts=[['4:57','MIN PER KM'],[fmt(km/42.195,1),'MARATHONS RUN'],[fmt(km/1300,2)+'×','LENGTH OF ITALY'],[fmt(Math.floor(km/.324)),'EIFFEL CLIMBS'],[fmt(Math.floor(km*70/150)),'HOT DOGS BURNED']]
 let fact=0
 q('.facts').onclick=()=>{fact=(fact+1)%facts.length;q('.facts b').textContent=facts[fact][0];q('.facts small').textContent=facts[fact][1]}
-// One section at a time, chosen by the address (#running and so on). Without JavaScript they all show.
-const links=all('nav a'),sections=all('section'),next=q('.end a')
-let keepDetails=false
-function view(moved){
-const i=Math.max(0,sections.findIndex(s=>'#'+s.id===location.hash)),after=(i+1)%sections.length
-if(!keepDetails)details=false
-keepDetails=false
-sections.forEach((s,j)=>s.hidden=i!==j)
-links.forEach((a,j)=>i===j?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
-next.hash=sections[after].id
-next.textContent='NEXT: '+links[after].textContent.toUpperCase()+' →'
-draw()
-if(moved){sections[i].focus({preventScroll:true});scrollTo(0,0)}
-}
 root.classList.add('views')
-sections.forEach((s,i)=>{s.tabIndex=-1;s.setAttribute('aria-label',links[i].textContent)})
-links[0].onclick=()=>{details=false;draw()}
-addEventListener('hashchange',()=>view(true))
-view(false)
+go()
 })()
 </script>

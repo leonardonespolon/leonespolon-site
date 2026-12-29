@@ -1,10 +1,10 @@
 # Fast Turtle — Leonardo Nespolon
 
-Leonardo chose this exact design for his personal website. Open index.html locally to see it. Click the poster to cycle through five poses. The menu shows one section at a time, as Leonardo asked; do not turn it into one long scroll. Each section has its own link (#running and so on). Click the pace stamp in Running to cycle through the mileage facts. Click the LN logo or the mileage stamp for the detail view.
+Leonardo chose this exact design for his personal website. Open index.html locally to see it. Click the poster (the turtle) to move to the next section: Home, Running, Projects, Reads, Explore. Each section has its own pose. Leonardo wants the full-size poster in every section and one section at a time: no smaller section banners and no long scroll. The menu goes straight to a section. Each section has its own link (#running and so on). Click the pace stamp in Running to cycle through the mileage facts. Click the LN logo or the mileage stamp for the detail view.
 
 ## Editing
 
-Edit source.html, the original self-contained HTML fragment with inline CSS, editable SVG paths and JavaScript. From fast-turtle/ run python3 build.py to regenerate index.html and artwork/*.svg. The build copies the current mileage from the root index.html, so a rebuild never restores an old number. The build needs only the Python standard library. The SVG exports omit the CSS paper grain. Keep the existing vector paths as the starting point. The letters U, I, G, J, C, T and X were added later for the section headings, and are defined in the Running heading so the artwork exports stay unchanged.
+Edit source.html, the original self-contained HTML fragment with inline CSS, editable SVG paths and JavaScript. From fast-turtle/ run python3 build.py to regenerate index.html and artwork/*.svg. The build copies the current mileage from the root index.html, so a rebuild never restores an old number. The build needs only the Python standard library. The SVG exports omit the CSS paper grain. Keep the existing vector paths as the starting point.
 
 ## Design decisions
 
